@@ -1,8 +1,8 @@
 # Azure 認定資格 学習ノート（日本語）
 
-個別に置いていた Microsoft Azure（Microsoft Learn）認定の日本語学習教材を、試験ごとのディレクトリにまとめたリポジトリです。このリポジトリは **公開** です。[GitHub Pages](https://ryokn.github.io/azure-certs-study-ja/)（`main` ブランチの `/`）から、HTML 教材をブラウザでそのまま閲覧できます。
+個別に置いていた Microsoft Azure（Microsoft Learn）認定の日本語学習教材を、試験ごとのディレクトリにまとめたリポジトリです。GitHub Certified: Agentic AI Developer（GH-600）の学習ガイドも [`gh-600/`](gh-600/) に含めています。このリポジトリは **公開** です。[GitHub Pages](https://ryokn.github.io/azure-certs-study-ja/)（`main` ブランチの `/`）から、HTML 教材をブラウザでそのまま閲覧できます。
 
-履歴は `git subtree` で各元リポジトリから取り込んでいます。GH-300 の教材はこのリポジトリで作成しています。
+履歴は `git subtree` で各元リポジトリから取り込んでいます。GH-300 の教材はこのリポジトリで作成しています。GH-600 は [ryokn/GH-600](https://github.com/ryokn/GH-600) の学習ガイド本文を `gh-600/` に配置して統合しています。
 
 ## ブラウザで見る（GitHub Pages）
 
@@ -13,7 +13,7 @@
 | GH-300（GitHub Copilot） | 学習ガイド | https://ryokn.github.io/azure-certs-study-ja/gh-300/gh-300-study-guide.html |
 | GH-300（GitHub Copilot） | 共有用練習問題（10問×5セット、全50問） | https://ryokn.github.io/azure-certs-study-ja/gh-300/gh-300-mock-exam.html |
 
-DP-750、AI-103、SC-100 は Markdown の学習ノートのみで、対応する HTML はまだありません。各ディレクトリの README からノートを開いてください。
+DP-750、AI-103、SC-100、GH-600 は Markdown の学習ノートのみで、対応する HTML はまだありません。各ディレクトリの README からノートを開いてください。GH-600 の正本は [`gh-600/GH-600_Agentic_AI_Developer_学習ガイド.md`](gh-600/GH-600_Agentic_AI_Developer_学習ガイド.md) です。
 
 ## 試験一覧
 
@@ -24,6 +24,7 @@ DP-750、AI-103、SC-100 は Markdown の学習ノートのみで、対応する
 | DP-750（2026年4月版の別系統） | [`dp-750/from-dp-750/`](dp-750/from-dp-750/) | HTML なし | [dp-750](https://github.com/ryokn/dp-750) | 公開 |
 | Azure AI Apps and Agents Developer Associate（AI-103） | [`ai-103/`](ai-103/) | HTML なし | [ai-103-study-notes](https://github.com/ryokn/ai-103-study-notes) | 公開 |
 | Microsoft Cybersecurity Architect（SC-100） | [`sc-100/`](sc-100/) | HTML なし | [sc-100](https://github.com/ryokn/sc-100) | 公開 |
+| GitHub Certified: Agentic AI Developer（GH-600） | [`gh-600/`](gh-600/) | HTML なし（[正本 Markdown](gh-600/GH-600_Agentic_AI_Developer_学習ガイド.md)） | [GH-600](https://github.com/ryokn/GH-600) | 公開 |
 
 ## 同じ試験の扱い
 
@@ -31,10 +32,6 @@ DP-750 は 2 系統あり、本文の重複はほとんどないため両方残�
 
 - `dp-750/` を正本とします（2026年10月のスキル領域別ノート）。
 - `from-dp-750/` は 2026年4月のラーニングパス別ノートと `SPEC.md` です。同一ファイルのコピーは入れていません。
-
-## 含めなかったもの
-
-- [GH-600](https://github.com/ryokn/GH-600)（GitHub Certified: Agentic AI Developer）は Microsoft Learn 上で提供される GitHub 認定であり、このリポジトリには入れていません。GH-300（GitHub Copilot）は同種の GitHub 認定ですが、学習ガイドと練習問題を [`gh-300/`](gh-300/) に置いています。
 
 ## 元リポジトリについて
 
