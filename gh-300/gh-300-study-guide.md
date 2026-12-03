@@ -2,7 +2,7 @@
 title: GH-300（GitHub Copilot）直前対策ガイド
 subtitle: Copilot を日常的に使っている開発者向け・公式 Study Guide（2026年8月7日版）準拠
 source: Microsoft Learn「Study guide for Exam GH-300: GitHub Copilot」Skills measured as of August 7, 2026（ページ更新 2026-12-01 JST 確認）
-checked: 2026-12-02
+checked: 2026-12-03
 ---
 
 # GH-300（GitHub Copilot）直前対策ガイド
@@ -26,7 +26,7 @@ checked: 2026-12-02
 | 試験時間 | 100 分（監督付き、インタラクティブ問題あり） | 同上 |
 | 合格点 | 700 点以上（1,000 点満点のスケールスコア） | Study Guide |
 | 問題数 | **非公開（要確認）**。受験者報告では 48〜65 問程度 | コミュニティ報告のため参考値 |
-| 出題形式 | 単一選択・複数選択・ドラッグ&ドロップ等（受験者報告） | 参考値 |
+| 出題形式 | 単一選択・**複数選択（受験者報告では約 1/3）**・ドラッグ&ドロップ等 | 参考値 |
 | 言語 | 英語・スペイン語・ポルトガル語（ブラジル）・韓国語・**日本語** | 認定ページ |
 | ローカライズ版の更新 | 英語版更新の **約 8 週間後**。遅れる場合あり | Study Guide |
 | 有効期間 | GitHub 認定は 2 年（Microsoft の更新プロセスへ移行中） | 認定ページ |
@@ -72,7 +72,7 @@ checked: 2026-12-02
 | 9 | 監査ログでプロンプトが見られる | 監査ログは **設定・ライセンス変更とエージェント活動**。ローカルのプロンプトは **含まれない**。保持 **180 日** | 1 |
 | 10 | Copilot のレビュー承認で必須承認を満たせる | 既定では **必須承認にカウントされない**（設定で有効化した場合のみ可） | 1 |
 | 11 | プロンプトは長いほどよい | 4S: **Single / Specific / Short / Surround** | 5 |
-| 12 | `gh copilot suggest` が現行 CLI | 旧拡張は **2025-10-25 に廃止**。現行は単体の **Copilot CLI（`copilot`）**。ただし旧 CLI を問う設問も報告あり | 1 |
+| 12 | `gh copilot suggest` は廃止済みだから出ない | 拡張は **2025-10-25 に廃止**され、現行は単体の **`copilot`**。ただし試験では旧拡張（`suggest` / `explain` / `--target` / `ghcs`）が今も問われ得る。問題文のコマンドで系統を確定する | 1 |
 
 ### 0.4 直前チェックの順番（目安 3〜4 時間）
 
@@ -87,13 +87,20 @@ checked: 2026-12-02
 > [!TIP] 試験当日の時間配分
 > 100 分で 50〜65 問なら 1 問あたり約 1.5〜2 分。受験者報告では時間には余裕があるとされます。休憩後は前の問題に戻れない仕様のため、**休憩前に見直しを終える** こと。
 
+### 0.5 本番に向けた学習のコツ（共有向け）
+
+- 本番の難易度は、公式 Practice Assessment より **はっきり高い** という受験者報告が複数あります。見出しや箇条書きの暗記だけでは不足しがちです
+- 出題形式では **複数選択問題が約 1/3** を占める報告があります。「いくつ選べ」を読み落さず、各選択肢の前提（プラン・ロール・面・新旧 CLI）を一つずつ確認すること
+- 試験ガイドの項目に加え、**CLI の具体的な使い方**（インストール、サブコマンド、フラグ、提案後のメニュー、エイリアス）や、LLM / GitHub 運用の一般的な実務判断（提案をすぐ実行しない、説明してから実行する、最小権限、人間が検証する）も問われます
+- 共有用の練習問題（オリジナル、10 問 × 5 セット）は別ファイル `gh-300-mock-exam.html` を参照してください。このガイド本文には問題・解答を含めていません
+
 ## 第1章 GitHub Copilot の機能を使用する
 <!-- badge: 25–30% | 最重要 -->
 
 ### 1.0 重要度・配点
 
 - 配点 **25–30%**（最大ドメイン）。小項目は「IDE」「CLI」「機能と能力」「組織全体の設定とポリシー」の 4 つ
-- 日常ユーザーは IDE 操作では落としにくい一方、**CLI のインストールと承認オプション・組織ポリシー・監査ログ・REST API** で失点しやすい
+- 日常ユーザーは IDE 操作では落としにくい一方、**CLI（旧 `gh copilot` 拡張と現行の単体 `copilot` の区別を含む）の具体的な使い方・組織ポリシー・監査ログ・REST API** で失点しやすい
 
 <!-- fig:surfaces -->
 図解の要点: Copilot は「IDE」「CLI」「GitHub.com / Mobile（クラウド）」の 3 つの面で動き、管理は Enterprise → Organization → Repository の順にポリシーが下りてきます。コンテンツ除外とポリシーはすべての面にかかりますが、効き方は面ごとに異なります。
@@ -156,12 +163,118 @@ checked: 2026-12-02
 | Copilot Edits（編集モード） | 指定した複数ファイルへの一括変更 | 「変更対象を自分で指定して複数ファイルを編集」 |
 | エージェントモード | 目的だけ伝えて計画〜実装〜検証を任せる | 「テストが通るまで自律的に反復」 |
 
-### 1.3 GitHub Copilot CLI
+### 1.3 GitHub Copilot のコマンドライン（2系統）
+
+試験の「Use GitHub Copilot CLI」は、**現行の単体 CLI（`copilot`）** と、廃止済みの GitHub CLI 拡張 **「GitHub Copilot in the CLI」**（`gh copilot suggest` / `explain`）が混在して問われやすい領域です。問題文に出てくるコマンドを先に見て、どちらの系統かを確定してから答えます。
+
+<!-- fig:cliflow -->
+図解の要点: 左が試験でも問われやすい旧拡張、右が現行のエージェント型 CLI。旧拡張の `suggest` は、自然言語 → ターゲット選択 → 提案表示 → メニュー、の順で、**既定ではコマンドを即実行しません**。
+
+| 系統 | 公式名称 | 実体 | 主な用途 | 状態 |
+|---|---|---|---|---|
+| 旧 | GitHub Copilot in the CLI | GitHub CLI の拡張 `github/gh-copilot`（**単体バイナリではない**） | 自然言語からのコマンド提案（`suggest`）と既存コマンドの解説（`explain`） | **2025-10-25 に廃止**。ただし試験ではこの系統の操作が今も問われ得る |
+| 新 | GitHub Copilot CLI | 単体コマンド `copilot`（npm / WinGet / Homebrew 等） | ターミナル上のエージェント。ファイル編集・コマンド実行・Issue / PR まで依頼できる | 現行。拡張の後継 |
+
+最近の GitHub CLI では、`gh copilot` が **新 CLI のランチャー** になることがあります（例: `gh copilot -p "..."`）。試験で `suggest` / `explain` / `--target` / `ghcs` が出たら、旧拡張の話として読みます。
+
+#### 試験でよく問われる：GitHub Copilot in the CLI（GitHub CLI 拡張）
 
 頻出ポイント:
 
-- **定義**: ターミナルで動く **エージェント型** の Copilot。ローカルのファイル編集・コマンド実行・GitHub.com 上の作業（Issue・PR）まで自然言語で依頼できる
-- **前提**: 有効な Copilot サブスクリプション（自前のモデルプロバイダーを使う場合等を除く）。組織/Enterprise が CLI ポリシーを無効にしていると使えない
+- **定義**: ターミナルでコマンドについて質問できる、GitHub CLI の拡張。チャットに近い対話で、シェル / Git / GitHub CLI のコマンドを提案・解説する
+- **前提**:
+  - 有効な Copilot サブスクリプション
+  - GitHub CLI（`gh`）がインストールされている
+  - `gh auth login`（必要なら `gh auth login --web`）で **GitHub CLI OAuth アプリ** として認証する。公式 README では **Classic / fine-grained PAT は非対応**。環境変数 `GITHUB_TOKEN` や `GH_TOKEN` が残っていると失敗することがあり、その場合は変数のクリアが必要
+  - Business / Enterprise では、組織または Enterprise の **「Copilot in the CLI」ポリシー** が有効であること。無効だと使えない
+- **インストールと更新**:
+
+```bash
+gh auth login
+gh extension install github/gh-copilot
+gh extension upgrade gh-copilot
+```
+
+  - 入れ直し相当は `gh extension install github/gh-copilot --force`
+  - `gh copilot --help` で `suggest` / `explain` / `alias` / `config` が見えれば、この拡張の系統です
+- **主要サブコマンド**:
+
+| コマンド | 役割 |
+|---|---|
+| `gh copilot suggest "..."` | 自然言語からコマンドを提案する。**既定では提案するだけで実行しない** |
+| `gh copilot explain "..."` | 既存コマンドの意味と、各オプション・引数の解説 |
+| `gh copilot alias -- bash` など | 公式エイリアス `ghcs` / `ghce` のシェル設定を標準出力へ生成する |
+| `gh copilot config` | 実行確認の既定値や、任意アナリティクスなどを対話で設定する |
+
+```bash
+gh copilot suggest "Install and configure git lfs"
+gh copilot explain 'git lfs migrate import --everything --include="*.gz,*.png,*.jar"'
+```
+
+- **`suggest` のターゲット（`-t` / `--target`）**:
+
+| 値 | 対象 | 使い分けの目安 |
+|---|---|---|
+| `shell` | 汎用シェルコマンド | `find`、プロセス操作、パッケージ管理など |
+| `git` | Git コマンド | ローカルリポジトリの操作（`git log`、`git rebase` など） |
+| `gh` | GitHub CLI コマンド | GitHub.com 上の操作（`gh pr create`、`gh issue list` など） |
+
+```bash
+gh copilot suggest --target shell "list all files modified in the last 7 days"
+gh copilot suggest -t git "show a compact commit log for the last 10 commits"
+gh copilot suggest -t gh "list open pull requests in the current repo"
+```
+
+  - フラグを省略すると、「What kind of command can I help you with?」として 3 種から選ぶ対話になる（公式ブログ）
+  - **`git` と `gh` の取り違えは頻出ひっかけ**。ローカルの Git 操作を聞かれているのに `gh pr ...` を選ぶ、あるいはその逆は不正解になりやすい
+- **提案後の対話メニュー**（公式の表示名）:
+  - `Copy command to clipboard`（クリップボードへコピー）
+  - `Explain command`（提案コマンドの解説）
+  - `Execute command`（実行。次項の公式エイリアスが前提）
+  - `Revise command`（追加の指示を出して提案を練り直す）
+  - `Rate response`（応答の評価）
+  - `Exit`（終了）
+- **公式エイリアス（`ghcs` / `ghce`）**:
+
+```bash
+# bash
+echo 'eval "$(gh copilot alias -- bash)"' >> ~/.bashrc
+# zsh
+echo 'eval "$(gh copilot alias -- zsh)"' >> ~/.zshrc
+# PowerShell（公式の指定は pwsh）
+# gh copilot alias -- pwsh の出力をプロファイルへ保存して読み込む
+```
+
+  - `ghcs` は `suggest`、`ghce` は `explain` の公式ショートカット
+  - **自作の `alias ghcs='gh copilot suggest'` では不十分**。公式 Docs は、提案コマンドを Copilot に実行させるには、通常のシェル alias ではなく **`gh copilot alias` が生成する設定** を使うよう求めています。公式の `ghcs` は、提案の実行とシェル履歴への追加をサポートします
+  - `ghcs` で `Execute command` を選ぶと、実行前に確認が入る。確認の既定値は `gh copilot config` の **Default value for confirming command execution** で変更できる
+  - 公式の alias 生成が対応するシェルは **`bash` / `zsh` / `pwsh`**。`fish` は公式ジェネレーター非対応（`unsupported shell: fish is not one of bash, pwsh, zsh`）
+  - GitHub Next のテクニカルプレビューでは `??`（汎用シェル）、`git?`、`gh?` のような短いエイリアスが使われていました。GA（2024-03-21）以降の公式エイリアスは **`ghcs` / `ghce`** です。試験で古い形式が出ても、現行の公式エイリアスと役割を対応づけて判断します
+- **設定（`gh copilot config`）**:
+  - **Optional Usage Analytics**（任意の利用状況アナリティクス）。公式 README によると、このデータにクエリ（プロンプト）は含まれない。オプトイン / オプトアウトはいつでも変更できる
+  - **Default value for confirming command execution**（上記の実行確認の既定）
+  - 複数アカウント時は `--hostname` フラグ、または環境変数 `GH_HOST` でホストを指定できる
+- **組織・Enterprise ポリシー**:
+  - ポリシー名は **「Copilot in the CLI」**。Org / Enterprise の管理者が有効 / 無効を制御する
+  - 2025-09-25 の公式 Changelog では、拡張廃止に伴い、このポリシーが有効だった Enterprise では **自動的に無効化** され、管理者が新 CLI の許可を見直す、と案内された
+- **コンテンツ除外との関係**:
+  - 現行のエージェント型 `copilot` は、Business / Enterprise でコンテンツ除外を尊重する（公式 Docs。2026-09-02 に Copilot アプリと CLI で一般提供）
+  - 旧拡張はコマンドの提案・解説が中心で、IDE のようにワークスペースのファイルを文脈に取る製品ではない。試験では、問題文がどの CLI を指しているかを先に確定する
+
+> [!TRAP] 旧拡張で狙われる誤答パターン
+> - 「`gh copilot` は単体のバイナリをインストールする」→ ×（GitHub CLI の **拡張機能**）
+> - 「`gh copilot suggest` は提案と同時にコマンドを実行する」→ ×（**既定では提案のみ**。確認を挟む）
+> - 「`--target git` と `--target gh` は同じ」→ ×（`git` はローカル Git、`gh` は GitHub CLI）
+> - 「自分で作った alias でも提案コマンドを実行できる」→ ×（実行には公式の `gh copilot alias` が必要）
+> - 「旧拡張は PAT で認証できる」→ ×（OAuth の `gh auth login`。PAT は非対応）
+> - 「組織ポリシーが無効でも個人の席があれば CLI を使える」→ ×（「Copilot in the CLI」が無効だと使えない）
+
+#### 現行：GitHub Copilot CLI（単体の `copilot`）
+
+頻出ポイント:
+
+- **定義**: ターミナルで動く **エージェント型** の Copilot。ローカルのファイル編集・コマンド実行・GitHub.com 上の作業（Issue・PR）まで自然言語で依頼できる。旧拡張（提案と解説が中心）の後継
+- **前提**: 有効な Copilot サブスクリプション（自前のモデルプロバイダーを使う場合等を除く）。組織 / Enterprise が CLI ポリシーを無効にしていると使えない
 - **インストール**:
 
 ```bash
@@ -191,8 +304,8 @@ copilot --allow-all-tools --deny-tool='shell(rm)' --deny-tool='shell(git push)'
 > [!TRAP] 信頼済みディレクトリ
 > CLI は起動ディレクトリ以下を信頼してよいか確認します。信頼できない実行ファイルや機密データがあるディレクトリで起動しないこと。権限のスコープは **ヒューリスティックで、外側のファイル保護は保証されない** と明記されています。
 
-> [!TRAP] 旧 CLI との混同
-> `gh copilot suggest` / `gh copilot explain`（GitHub CLI 拡張、エイリアス `ghcs` / `ghce`）は **2025-10-25 に廃止** されました。ただし受験者から「廃止済み CLI の問題が出た」との報告があります。**旧: GitHub CLI の拡張で、コマンドの提案と説明だけ。新: 単体の `copilot` コマンドで、エージェントとして実行まで行う** と区別して覚えます。
+> [!TRAP] 新旧 CLI の混同
+> 旧拡張は **2025-10-25 に廃止** され、後継は単体の `copilot` です。一方で試験は旧拡張の操作（`suggest` / `explain` / `--target` / `ghcs`）を今も問い得ます。**旧: GitHub CLI の拡張で、コマンドの提案と説明が中心。新: 単体の `copilot` で、エージェントとして実行まで行う**。問題文のコマンドと前提に合う方を選びます。
 
 ### 1.4 機能と能力（エージェント・レビュー・Spaces・Spark・指示ファイル）
 
@@ -302,6 +415,8 @@ React コンポーネントは関数コンポーネントで書き、props に�
 > - 「Copilot Enterprise は GHES で使える」→ ×（GitHub Enterprise Cloud が前提）
 > - 「監査ログでユーザーのプロンプト内容を確認できる」→ ×
 > - 「`--allow-all-tools` を付ければ `--deny-tool` は無視される」→ ×（deny が優先）
+> - 「`gh copilot suggest` は提案と同時に実行する」→ ×（既定は提案のみ。実行は公式 `ghcs` と確認）
+> - 「`--target git` と `--target gh` は同じ対象」→ ×
 > - 「プロンプトファイルは自動で全リクエストに付く」→ ×（呼び出し時のみ）
 > - 「組織カスタム指示は VS Code のローカルチャットにも効く」→ ×（クラウドセッションとコードレビュー）
 > - 「REST API で席を外すと即座に使えなくなる」→ ×（請求期間の終わりまで）
@@ -617,7 +732,7 @@ def format_date(s: str) -> str:
 - [ ] 複数 Org: 多くは **最も緩い**、公開コード一致・メトリクス API は **最も厳しい**／複数 Enterprise は **最も厳しい**
 - [ ] 監査ログ: 設定・ライセンス・エージェント活動。**プロンプトは含まれない**。`action:copilot`、**180 日**
 - [ ] REST API: `/orgs/{org}/copilot/billing/...`、Org オーナー、`manage_billing:copilot`、取り消しは **請求期間の終わり**
-- [ ] CLI: `npm install -g @github/copilot`、`/login`、`-p`、Shift+Tab でプランモード、**`--deny-tool` が優先**、旧 `gh copilot` は廃止
+- [ ] CLI は 2 系統。旧拡張: `gh extension install github/gh-copilot`、`gh auth login`、`suggest` / `explain`、`-t shell|git|gh`、メニューは即実行しない、実行は公式 `ghcs`。現行: `npm install -g @github/copilot`、`/login`、`-p`、Shift+Tab でプランモード、**`--deny-tool` が優先**
 - [ ] 指示ファイル: `.github/copilot-instructions.md`、`.github/instructions/*.instructions.md`（`applyTo`）、`AGENTS.md`、プロンプトファイルは `.github/prompts/*.prompt.md`（呼び出し時のみ）
 - [ ] コードレビュー: head ブランチの指示を読む、モデル変更不可、既定では必須承認にカウントされない
 - [ ] Spaces は Free でも作成可、Spark は github.com 版終了 [NEW]
@@ -640,6 +755,8 @@ def format_date(s: str) -> str:
 | 監査ログでプロンプトが見られる | × |
 | 監査ログは無期限保存 | ×（180 日） |
 | `--allow-all-tools` が `--deny-tool` に勝つ | × |
+| `gh copilot suggest` は即実行する | ×（提案のみ。実行は公式 `ghcs` と確認） |
+| `--target git` と `--target gh` は同じ | ×（Git 操作 vs GitHub CLI） |
 | Copilot Enterprise は GHES で使える | × |
 | プロンプトファイルは自動適用 | × |
 | 組織カスタム指示はローカルの IDE チャットに効く | × |
@@ -650,11 +767,14 @@ def format_date(s: str) -> str:
 ### 7.3 当日の心構え
 
 - 問題文の **プラン名・ロール（誰が）・面（IDE / GitHub.com / CLI）** に下線を引くつもりで読む。答えはこの 3 つで決まることが多い
+- CLI の設問は、まず旧拡張（`suggest` / `explain` / `ghcs`）か現行の `copilot` かを切り分ける
+- 複数選択は約 1/3 を占める報告がある。「いくつ選べ」を確認し、公式 Practice Assessment より難しい実務判断（提案の即実行禁止、説明してから実行、最小権限）も想定する
 - 新旧仕様が分かれる設問（課金・著作権補償・旧 CLI・Spark）は、**問題文の前提に合う方** を選ぶ
+- 直前の練習は別ファイル `gh-300-mock-exam.html`（10 問 × 5 セット）を使う。このガイド本文には問題・解答を置いていません
 - 休憩を取る場合は、その前に見直しを済ませる（休憩後は戻れない）
 - 迷ったら「**人間が検証する**」「**最小権限**」「**組織プランでのみ管理機能**」の原則に沿う選択肢が正解に近い
 
-### 7.4 公式出典（参照日 2026-12-02）
+### 7.4 公式出典（参照日 2026-12-03）
 
 | 資料 | URL |
 |---|---|
@@ -668,6 +788,13 @@ def format_date(s: str) -> str:
 | Reviewing audit logs for GitHub Copilot | https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/review-activity/review-audit-logs |
 | REST API endpoints for Copilot user management | https://docs.github.com/en/rest/copilot/copilot-user-management |
 | GitHub Copilot CLI / Installing / Command reference | https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli |
+| GitHub Copilot in the CLI（拡張リポジトリ / README） | https://github.com/github/gh-copilot |
+| GitHub Copilot General Availability in the CLI（2024-03-21、`ghcs` / `ghce`） | https://github.blog/changelog/2024-03-21-github-copilot-general-availability-in-the-cli/ |
+| GitHub Next: Copilot Completions in the CLI（テクニカルプレビューの `??` / `git?` / `gh?`） | https://githubnext.com/projects/copilot-completions-cli/ |
+| Upcoming deprecation of gh-copilot CLI extension（2025-09-25） | https://github.blog/changelog/2025-09-25-upcoming-deprecation-of-gh-copilot-cli-extension/ |
+| Boost your CLI skills with GitHub Copilot（`--target` と対話の流れ） | https://github.blog/developer-skills/programming-languages-and-frameworks/boost-your-cli-skills-with-github-copilot/ |
+| Content exclusions generally available in Copilot app and CLI（2026-09-02） | https://github.blog/changelog/2026-09-02-content-exclusions-generally-available-in-copilot-app-and-cli/ |
+| Learn: GitHub Copilot Across Environments（Command Line を含む学習モジュール） | https://learn.microsoft.com/en-us/training/modules/github-copilot-across-environments/ |
 | Custom instructions / Prompt files | https://docs.github.com/en/copilot/concepts/prompting/response-customization |
 | GitHub Copilot code review | https://docs.github.com/en/copilot/concepts/agents/code-review |
 | About GitHub Copilot Spaces | https://docs.github.com/en/copilot/concepts/spaces |
