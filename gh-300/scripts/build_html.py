@@ -288,8 +288,59 @@ def fig_testflow():
     return svg(800, 180, "".join(b), "テスト生成のフロー図")
 
 
+def fig_cliflow():
+    b = [_t(400, 24, "コマンドラインは 2 系統（試験では問題文のコマンドで切り分ける）", 16, "bold")]
+    # left: old extension
+    b.append(_box(16, 40, 368, 118, "#fff7ed", "#ea580c"))
+    b.append(_t(200, 64, "GitHub Copilot in the CLI", 15, "bold", "#c2410c"))
+    b.append(_t(200, 86, "GitHub CLI 拡張（単体バイナリではない）", 13, fill="#9a3412"))
+    b.append(_t(200, 108, "gh copilot suggest / explain", 13, "bold", "#9a3412"))
+    b.append(_t(200, 130, "コマンドの提案と解説が中心", 13, fill="#9a3412"))
+    b.append(_t(200, 148, "2025-10-25 廃止（試験では今も出題され得る）", 12, fill="#7c2d12"))
+    # right: new CLI
+    b.append(_box(416, 40, 368, 118, "#ecfdf5", "#059669"))
+    b.append(_t(600, 64, "GitHub Copilot CLI", 15, "bold", "#047857"))
+    b.append(_t(600, 86, "単体コマンド copilot", 13, fill="#065f46"))
+    b.append(_t(600, 108, "対話 / -p / ツール承認 / セッション", 13, "bold", "#065f46"))
+    b.append(_t(600, 130, "ファイル編集・コマンド実行まで行うエージェント", 13, fill="#065f46"))
+    b.append(_t(600, 148, "現行（拡張の後継）", 12, fill="#064e3b"))
+    # flow title
+    b.append(_t(400, 186, "旧拡張 suggest の流れ（既定では即実行しない）", 15, "bold", "#1e293b"))
+    steps = [("① 自然言語", "やりたいことを伝える"),
+             ("② ターゲット", "shell / git / gh"),
+             ("③ 提案を表示", "確認してから次へ"),
+             ("④ 対話メニュー", "Copy / Explain 等")]
+    colors = [("#eff6ff", "#2563eb"), ("#f5f3ff", "#7c3aed"), ("#fffbeb", "#d97706"), ("#ecfdf5", "#059669")]
+    x, y, w, h, gap = 16, 200, 172, 58, 18
+    for i, ((t1, t2), (f, s)) in enumerate(zip(steps, colors)):
+        xx = x + i * (w + gap)
+        b.append(_box(xx, y, w, h, f, s, 8))
+        b.append(_t(xx + w/2, y + 24, t1, 13, "bold", s))
+        b.append(_t(xx + w/2, y + 44, t2, 12, fill="#334155"))
+        if i < 3:
+            b.append(_arrow(xx + w, y + h/2, xx + w + gap, y + h/2))
+    # menu bar
+    b.append(_t(400, 280, "提案後のメニュー（公式の表示名）", 13, "bold", "#334155"))
+    menus = ["Copy command to clipboard", "Explain command", "Execute command",
+             "Revise command", "Rate response", "Exit"]
+    mw, mg, my = 122, 6, 292
+    start = (800 - (6 * mw + 5 * mg)) / 2
+    for i, name in enumerate(menus):
+        xx = start + i * (mw + mg)
+        fill, stroke = ("#fef3c7", "#d97706") if name.startswith("Execute") else ("#f8fafc", "#64748b")
+        b.append(_box(xx, my, mw, 40, fill, stroke, 6))
+        # split long labels onto two lines
+        if "clipboard" in name:
+            b.append(_t(xx + mw/2, my + 16, "Copy command", 10, "bold", "#334155"))
+            b.append(_t(xx + mw/2, my + 30, "to clipboard", 10, fill="#334155"))
+        else:
+            b.append(_t(xx + mw/2, my + 25, name, 10, "bold", "#334155"))
+    b.append(_t(400, 350, "Execute は公式エイリアス ghcs 経由。実行前に確認が入る（config で既定を変更可）", 12, fill="#64748b"))
+    return svg(800, 368, "".join(b), "旧拡張と現行 CLI の比較、および suggest の確認フロー")
+
+
 FIGS = {
-    "domains": fig_domains, "surfaces": fig_surfaces, "planmatrix": fig_planmatrix, "policy": fig_policy,
+    "domains": fig_domains, "surfaces": fig_surfaces, "cliflow": fig_cliflow, "planmatrix": fig_planmatrix, "policy": fig_policy,
     "rai": fig_rai, "exclusion": fig_exclusion, "dataflow": fig_dataflow, "retention": fig_retention,
     "prompt": fig_prompt, "testflow": fig_testflow,
 }
