@@ -4,7 +4,7 @@
 > **レベル**: 中級
 > **試験ウェイト**: 15〜20%（スキル領域 1/4）
 > **元ラーニングパス**: [Set up and configure an Azure Databricks environment](https://learn.microsoft.com/en-us/training/paths/azure-databricks-data-engineer-set-up-configure-environment/)
-> **試験の出題範囲**: [DP-750 スタディガイド](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-750)（2026-10-19 版スキル）
+> **試験の出題範囲**: [DP-750 スタディガイド](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-750)（Skills measured as of March 11, 2026／ページ最終更新 2026-10-28／参照日 2026-12-04）
 
 ---
 
@@ -130,6 +130,8 @@ Databricks アカウント
 
 **覚え方**: 「本番バッチ → ジョブコンピュート」「BI/SQL → ウェアハウス」「迷ったらサーバーレス」「ネットワーク/構成の独自要件 → クラシック」。
 
+<!-- fig:compute -->
+
 ### 4-2. 性能設定
 
 | 設定 | 要点 |
@@ -157,9 +159,21 @@ Databricks アカウント
 
 ### 4-5. コンピュートへのアクセス権限
 
-- コンピュートのアクセス権限: **CAN ATTACH TO**（アタッチして使用）／ **CAN RESTART**（起動・再起動）／ **CAN MANAGE**（構成変更・権限管理）
-- **アクセスモード**: 標準（複数ユーザー共有・UC 対応）／ 専用（単一ユーザーまたはグループに割り当て）
-- **クラスターポリシー**で、作成可能な構成（ノードタイプ、最大ワーカー数、自動終了など）を制限し、コストとセキュリティを統制する。
+コンピュートの権限レベル（下位の権限を含んで積み上がる。ほかに「権限なし」と、ベータの CAN VIEW がある）:
+
+| 操作 | CAN ATTACH TO | CAN RESTART | CAN MANAGE |
+|---|---|---|---|
+| ノートブックのアタッチ、Spark UI・メトリクスの閲覧 | ○ | ○ | ○ |
+| 起動・再起動・終了 | × | ○ | ○ |
+| 構成の編集、サイズ変更、ライブラリ追加、権限変更、（既定で）ドライバーログ閲覧 | × | × | ○ |
+
+- **アクセスモード**: 標準（複数ユーザー共有・UC 対応）／ 専用（ユーザーまたはグループに割り当て）
+- 標準アクセスモードには制限があり、**Databricks Runtime ML、GPU、R、RDD API** などは使えない。これらが必要なら**専用**を選ぶ。
+- **コンピュートポリシー**（クラスターポリシー）で、作成可能な構成（ノードタイプ、最大ワーカー数、自動終了など）を制限し、コストとセキュリティを統制する。ポリシーにライブラリを含めて自動インストールさせることもできる（Premium プラン）。
+
+> **プールとサーバーレス**: プールはアイドルインスタンスを確保して起動とスケールアウトを速くする。アイドル中は DBU は課金されないが、VM（クラウド側）の料金は発生する。サーバーレスが使えるワークロードでは、公式にはサーバーレスが推奨されている。
+
+ライブラリの配置先は、**ワークスペースファイル**か **Unity Catalog ボリューム**が推奨（DBFS ルートへの保存は非推奨）。
 
 ---
 
@@ -174,6 +188,8 @@ Databricks アカウント
 ```
 <catalog>.<schema>.<object>
 ```
+
+<!-- fig:hierarchy -->
 
 **カタログは分離の単位**として設計するのが一般的。
 
@@ -208,8 +224,13 @@ CREATE MATERIALIZED VIEW prod_sales.gold.mv_daily AS
 | 観点 | マネージド | 外部 |
 |---|---|---|
 | データの場所 | UC のマネージドストレージ | `LOCATION` で指定した外部ロケーション |
-| `DROP TABLE` | **メタデータとデータの両方**が削除対象（保持期間後に削除） | **メタデータのみ**削除。データは残る |
-| 既定の推奨 | 新規テーブルの既定 | 既存・共有データの登録 |
+| `DROP TABLE` | 回復期間（既定 7 日）を過ぎると**データファイルも削除** | **メタデータのみ**削除。データは残る |
+| 形式 | Delta Lake / Iceberg | Delta、CSV、JSON、Avro、Parquet、ORC、Text |
+| 最適化 | **予測最適化**などの自動管理を利用できる | レイアウトやライフサイクルは利用者が管理 |
+| 必要な権限（作成時） | `USE CATALOG`・`USE SCHEMA`・`CREATE TABLE` | 左に加えて外部ロケーションの `CREATE EXTERNAL TABLE` |
+| 既定の推奨 | 新規テーブルの既定 | 既存・共有データの登録、非 Databricks クライアントからの直接アクセス |
+
+> 外部システムがストレージのファイルを直接読み書きする場合、**UC の権限は強制されない**。外部クライアント側でメタデータを変えたときは `MSCK REPAIR TABLE ... SYNC METADATA` で同期する。
 
 ```sql
 -- 外部テーブル
@@ -222,8 +243,23 @@ LOCATION 'abfss://data@account.dfs.core.windows.net/orders';
 外部データベース（SQL Server、PostgreSQL 等）を **データを移動せずに**参照する仕組み。
 
 1. **接続（Connection）** を作成（接続先と資格情報を保持）
-2. その接続を使って **外部カタログ（foreign catalog）** を作成
+2. その接続を使って **外部カタログ（foreign catalog）** を作成（接続の `CREATE FOREIGN CATALOG` 権限が必要）
 3. 外部のスキーマ・テーブルが UC のカタログとして現れ、UC の権限で制御できる
+
+```sql
+CREATE CONNECTION pg_conn TYPE postgresql
+OPTIONS (host 'db.example.com', port '5432',
+         user secret('kv-scope', 'pg-user'), password secret('kv-scope', 'pg-password'));
+CREATE FOREIGN CATALOG IF NOT EXISTS pg_sales
+USING CONNECTION pg_conn OPTIONS (database 'sales');
+```
+
+| 方式 | クエリの実行 | 向いている場面 |
+|---|---|---|
+| **クエリフェデレーション** | JDBC で外部データベースへプッシュダウン | アドホックな参照、PoC、運用 DB のライブ参照 |
+| **カタログフェデレーション** | オブジェクトストレージを Databricks のコンピュートで直接読む | Hive メタストア等からの段階移行、併用 |
+
+- どちらも**読み取り専用**。大量データ・低遅延が優先なら、取り込み（Lakeflow Connect）が推奨される。
 
 ### 5-5. AI/BI Genie 指示
 
@@ -267,4 +303,4 @@ Genie スペースに **指示（instructions）** を設定すると、自然�
 - [ラーニングパス: Set up and configure an Azure Databricks environment](https://learn.microsoft.com/en-us/training/paths/azure-databricks-data-engineer-set-up-configure-environment/)
 - [Azure Databricks ドキュメント](https://learn.microsoft.com/en-us/azure/databricks/)
 
-> **作成上の注記**: 各モジュールの目次・学習目標・試験スキルは Microsoft Learn の公式ページから取得。ユニット本文の細部（UI 操作やコマンドの詳細）は取得していないため、一般的な Azure Databricks の仕様知識で補っている。最新の仕様は公式ドキュメントで確認すること。
+> **作成上の注記**: モジュール構成・学習目標はラーニングパス、出題範囲は試験ガイドに基づく。コンピュート、テーブル、フェデレーションの仕様は 2026-12-04 に公式ドキュメントと照合した。照合していない UI 操作の細部は、最新の公式ドキュメントで確認すること。
