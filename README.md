@@ -12,15 +12,17 @@
 |------|------|------------|
 | GH-300（GitHub Copilot） | 学習ガイド | https://ryokn.github.io/azure-certs-study-ja/gh-300/gh-300-study-guide.html |
 | GH-300（GitHub Copilot） | 共有用練習問題（10問×5セット、全50問） | https://ryokn.github.io/azure-certs-study-ja/gh-300/gh-300-mock-exam.html |
+| DP-750（Azure Databricks Data Engineer Associate） | 学習ガイド | https://ryokn.github.io/azure-certs-study-ja/dp-750/dp-750-study-guide.html |
+| DP-750（Azure Databricks Data Engineer Associate） | 共有用練習問題（10問×5セット、全50問） | https://ryokn.github.io/azure-certs-study-ja/dp-750/dp-750-mock-exam.html |
 
-DP-750、AI-103、SC-100、GH-600 は Markdown の学習ノートのみで、対応する HTML はまだありません。各ディレクトリの README からノートを開いてください。GH-600 の正本は [`gh-600/GH-600_Agentic_AI_Developer_学習ガイド.md`](gh-600/GH-600_Agentic_AI_Developer_学習ガイド.md) です。
+AI-103、SC-100、GH-600 は Markdown の学習ノートのみで、対応する HTML はまだありません。各ディレクトリの README からノートを開いてください。GH-600 の正本は [`gh-600/GH-600_Agentic_AI_Developer_学習ガイド.md`](gh-600/GH-600_Agentic_AI_Developer_学習ガイド.md) です。
 
 ## 試験一覧
 
 | 試験 | ディレクトリ | GitHub Pages | 元リポジトリ | 元の公開範囲 |
 |------|--------------|--------------|--------------|--------------|
 | GitHub Copilot（GH-300） | [`gh-300/`](gh-300/) | [学習ガイド](https://ryokn.github.io/azure-certs-study-ja/gh-300/gh-300-study-guide.html) / [練習問題](https://ryokn.github.io/azure-certs-study-ja/gh-300/gh-300-mock-exam.html) | このリポジトリで作成 | — |
-| Azure Databricks Data Engineer Associate（DP-750） | [`dp-750/`](dp-750/) | HTML なし | [dp-750-study-notes](https://github.com/ryokn/dp-750-study-notes) | 公開 |
+| Azure Databricks Data Engineer Associate（DP-750） | [`dp-750/`](dp-750/) | [学習ガイド](https://ryokn.github.io/azure-certs-study-ja/dp-750/dp-750-study-guide.html) / [練習問題](https://ryokn.github.io/azure-certs-study-ja/dp-750/dp-750-mock-exam.html) | [dp-750-study-notes](https://github.com/ryokn/dp-750-study-notes) | 公開 |
 | DP-750（2026年4月版の別系統） | [`dp-750/from-dp-750/`](dp-750/from-dp-750/) | HTML なし | [dp-750](https://github.com/ryokn/dp-750) | 公開 |
 | Azure AI Apps and Agents Developer Associate（AI-103） | [`ai-103/`](ai-103/) | HTML なし | [ai-103-study-notes](https://github.com/ryokn/ai-103-study-notes) | 公開 |
 | Microsoft Cybersecurity Architect（SC-100） | [`sc-100/`](sc-100/) | HTML なし | [sc-100](https://github.com/ryokn/sc-100) | 公開 |
@@ -30,7 +32,7 @@ DP-750、AI-103、SC-100、GH-600 は Markdown の学習ノートのみで、対
 
 DP-750 は 2 系統あり、本文の重複はほとんどないため両方残しています。
 
-- `dp-750/` を正本とします（2026年10月のスキル領域別ノート）。
+- `dp-750/` を正本とします（スキル領域別ノート。2026年12月に最新の試験ガイドと照合して更新）。
 - `from-dp-750/` は 2026年4月のラーニングパス別ノートと `SPEC.md` です。同一ファイルのコピーは入れていません。
 
 ## 元リポジトリについて
