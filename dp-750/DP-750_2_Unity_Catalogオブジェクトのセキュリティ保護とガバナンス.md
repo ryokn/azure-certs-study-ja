@@ -4,7 +4,7 @@
 > **レベル**: 中級
 > **試験ウェイト**: 15〜20%（スキル領域 2/4）
 > **元ラーニングパス**: [Secure and govern Unity Catalog objects in Azure Databricks](https://learn.microsoft.com/en-us/training/paths/azure-databricks-data-engineer-secure-govern-unity-catalog/)
-> **試験の出題範囲**: [DP-750 スタディガイド](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-750)（2026-10-19 版スキル）
+> **試験の出題範囲**: [DP-750 スタディガイド](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-750)（Skills measured as of March 11, 2026／ページ最終更新 2026-10-28／参照日 2026-12-04）
 
 ---
 
@@ -63,6 +63,17 @@ GRANT SELECT      ON TABLE   corpdata.sales.orders TO `analysts`;
 
 > **試験のポイント**: 「`SELECT` だけでは読めない」。`USE CATALOG` と `USE SCHEMA` が揃って初めてクエリできる。
 
+**判断で迷いやすい権限**
+
+| 権限 | できること・注意点 |
+|---|---|
+| `MODIFY` | 行の挿入・更新・削除。あわせて `SELECT`・`USE SCHEMA`・`USE CATALOG` も必要 |
+| `BROWSE` | データへのアクセスなしで、オブジェクトの存在・名前・説明・タグなどのメタデータを閲覧（データ発見向け） |
+| `MANAGE` | 所有者でなくても権限管理・所有権移譲・削除ができる。ただしデータ権限は自動では付かない（自分に明示的に付与できる） |
+| `ALL PRIVILEGES` | 対象と配下に適用可能な権限をまとめて暗黙付与。`EXTERNAL USE SCHEMA` は含まれない |
+| `READ VOLUME` / `WRITE VOLUME` | ボリューム内ファイルの読み書き |
+| `READ FILES`（外部ロケーション） | クラウドストレージの直接読み取り。公式にはボリュームでの管理が推奨 |
+
 ### 1-2. テーブル／列レベルのアクセス制御と行レベルセキュリティ
 
 アクセス制御は4つの考え方が組み合わさる（権限、ビュー、行フィルター／列マスク、ABAC）。
@@ -93,8 +104,17 @@ ALTER TABLE sales.customers ALTER COLUMN email SET MASK sales.mask_email;
 資格情報やパスワードを**ノートブックに直書きしない**。
 
 - Azure Key Vault を**バックエンドとするシークレットスコープ**を作成し、Key Vault のシークレットを Databricks から参照する
-- コード内では `dbutils.secrets.get(scope="kv-scope", key="db-password")` で取得（出力時は `[REDACTED]` と表示され、値は漏れにくい）
-- スコープへのアクセスは権限（ACL）で制御
+- コード内では `dbutils.secrets.get(scope="kv-scope", key="db-password")` で取得する。ノートブック出力は秘匿表示（`[REDACTED]`）されるが、**完全には防げない**。REST API や CLI で返る値は秘匿されない
+- Key Vault バックエンドのスコープは **Key Vault に対する読み取り専用のインターフェイス**。シークレットの追加・更新は Azure 側で行う
+- 公式ドキュメントでは、Key Vault バックエンドのスコープは **Vault アクセスポリシー**の権限モデルのみ対応（Azure RBAC の Key Vault は切り替えが必要）
+- 権限（ACL）は**スコープ単位**で、シークレット個別には設定できない。読める人はスコープ内の全シークレットを読めるため、用途・アプリ単位でスコープを分ける
+- 別の選択肢として **Unity Catalog のシークレット**（`catalog.schema.secret` のセキュリティ保護可能オブジェクト。メタストアに接続する全ワークスペースで利用でき、シークレット単位で権限付与）がある。Key Vault バックエンド版は参照日時点でベータ
+
+```bash
+# Databricks CLI: スコープの一覧と、権限（ACL）の付与
+databricks secrets list-scopes
+databricks secrets put-acl kv-scope data-engineers READ
+```
 
 ### 1-4. サービスプリンシパルによるデータアクセスの認証
 
@@ -108,6 +128,9 @@ ALTER TABLE sales.customers ALTER COLUMN email SET MASK sales.mask_email;
 - **マネージド ID**: Azure が資格情報を管理する ID。**シークレットのローテーション不要**。
 - Azure Databricks では **Azure Databricks 用アクセスコネクタ**（マネージド ID を持つリソース）を使い、**ストレージ資格情報**を作成する。
 - 手順の流れ: アクセスコネクタ作成 → ストレージアカウントに **Storage Blob Data Contributor** 等のロールを付与 → UC でストレージ資格情報 → 外部ロケーション作成。
+- ストレージ以外のクラウドサービスをコードから呼び出す場合は、UC の**サービス資格情報**（service credential）を使う。ストレージ資格情報（データの保存先）と役割を区別する。
+
+<!-- fig:identity -->
 
 #### サービスプリンシパル vs マネージド ID
 
@@ -140,14 +163,28 @@ ALTER TABLE sales.orders ALTER COLUMN amount COMMENT '税抜金額（円）';
 
 ### 2-2. 属性ベースアクセス制御（ABAC）
 
-- **タグ**（例: `pii=true`）とポリシーを組み合わせ、**タグに基づいて**アクセス制御を適用する
-- オブジェクトごとに個別設定せず、**タグを付けるだけでポリシーが適用される**ためスケールしやすい
-- 行フィルター／列マスクの関数を**ポリシーとして**カタログ・スキーマ・テーブルに適用できる
+- **管理タグ（governed tags）**とポリシーを組み合わせ、**タグに基づいて**アクセス制御を適用する
+- オブジェクトごとに個別設定せず、**タグを付けるだけでポリシーが適用される**ためスケールしやすい。多数のテーブルへ一貫して適用する場合の推奨方式
+- 行フィルター／列マスクのポリシーは**カタログ・スキーマ・テーブル**に付与する（メタストアレベルはベータ）
+- ポリシーの作成には、付与先の `MANAGE`（または所有権）と、利用する UDF の `EXECUTE` が必要。コンピュートは **Databricks Runtime 16.4 以上またはサーバーレス**
 
-| 方式 | 設定単位 | 向く規模 |
-|---|---|---|
-| 手動の行フィルター／列マスク | テーブル・列ごと | 少数のテーブル |
-| **ABAC** | タグ + ポリシー | 多数のテーブルに一貫して適用 |
+```sql
+CREATE POLICY mask_pii
+ON SCHEMA prod.sales
+COLUMN MASK prod.governance.mask_string
+TO `account users` EXCEPT `pii_readers`
+FOR TABLES
+MATCH COLUMNS has_tag_value('pii', 'email') AS email_col
+ON COLUMN email_col;
+```
+
+| 方式 | 設定単位 | 管理者 | 向いている場面 |
+|---|---|---|---|
+| テーブル単位の行フィルター／列マスク | テーブル・列ごと（`ALTER TABLE`） | テーブル所有者（または `MANAGE` + `SELECT`） | テーブル固有のロジック |
+| **ABAC ポリシー** | カタログ／スキーマ／テーブル + タグ条件 | 付与先の所有者や `MANAGE` 保持者 | 多数のテーブルに一貫して適用。下位のテーブル所有者は外せない |
+| 動的ビュー | ビューの定義 | ビュー所有者 | 元テーブルを見せず、加工・結合した結果だけを公開 |
+
+<!-- fig:access -->
 
 ### 2-3. 行フィルターと列マスク（再確認）
 
@@ -156,9 +193,21 @@ ALTER TABLE sales.orders ALTER COLUMN amount COMMENT '税抜金額（円）';
 
 ### 2-4. データ保持ポリシー
 
-- Delta テーブルの**履歴（ログ）保持**と**削除済みファイルの保持**を設定できる（例: `delta.logRetentionDuration`、`delta.deletedFileRetentionDuration`）
-- `VACUUM` で保持期間を過ぎた不要ファイルを物理削除（**保持期間を短くするとタイムトラベルできる範囲も縮む**）
-- 法令・社内規程で決まる保持期間とストレージコストのバランスで設計する
+| プロパティ | 対象 | 既定 |
+|---|---|---|
+| `delta.logRetentionDuration` | テーブル履歴（トランザクションログ） | 30 日 |
+| `delta.deletedFileRetentionDuration` | 参照されなくなったデータファイル（`VACUUM` の削除基準） | 7 日 |
+
+```sql
+ALTER TABLE sales.orders SET TBLPROPERTIES (
+  'delta.logRetentionDuration' = 'interval 90 days',
+  'delta.deletedFileRetentionDuration' = 'interval 90 days');
+```
+
+- 過去 90 日のタイムトラベルが必要なら、**両方**を 90 日以上にする（ログだけ延ばしてもデータファイルが消えると読めない）
+- Databricks Runtime 18.0 以上（UC マネージドテーブルは 12.2 LTS 以上）では、`deletedFileRetentionDuration` より古い版へのタイムトラベルはブロックされる
+- 削除ベクトルなどによる論理削除をファイルからも消すには、`REORG TABLE ... APPLY (PURGE)` の後に、保持期間を過ぎてから `VACUUM` する
+- テーブル履歴は長期バックアップの代わりにしない。法令・社内規程の保持期間とストレージコストのバランスで設計する
 
 ### 2-5. データリネージ
 
@@ -166,15 +215,32 @@ ALTER TABLE sales.orders ALTER COLUMN amount COMMENT '税抜金額（円）';
 - **Catalog Explorer** のリネージタブで、**上流（ソース）・下流（利用先）**、ノートブック／ジョブ／ダッシュボードなどの依存関係を確認
 - 併せて、所有者（owner）、履歴（history）、依存関係（dependencies）も確認できる
 - 用途: **影響分析**（列を変更したら何が壊れるか）、データ品質問題の**原因追跡**
+- システムテーブル `system.access.table_lineage` / `column_lineage` でも照会できる（既定で直近 395 日分を保持）
+- 制限: **名前を変更した**カタログ・スキーマ・テーブル・ビュー・列のリネージは引き継がれない。Unity Catalog に登録されていないテーブルは追跡されない
 
 ### 2-6. 監査ログ
 
-- UC のアクセスや操作は監査ログとして記録される（**システムテーブル**、および Azure の診断設定で Log Analytics 等へ送信）
-- 「誰が・いつ・どのデータにアクセスしたか」を追跡し、コンプライアンス要件に対応
+| 出口 | 内容 | 向いている用途 |
+|---|---|---|
+| システムテーブル `system.access.audit` | アカウント内の監査イベントを SQL で照会（参照日時点でパブリックプレビュー） | Databricks 内での分析。公式の推奨 |
+| Azure の**診断設定** | Log Analytics／ストレージアカウント／Event Hubs へ送信（Premium プラン） | Azure Monitor での横断監視、SIEM 連携、外部保管 |
+
+```sql
+SELECT event_time, user_identity.email, action_name, request_params
+FROM system.access.audit
+WHERE service_name = 'unityCatalog'
+  AND event_date >= current_date() - INTERVAL 7 DAYS;
+```
+
+- 「誰が・いつ・どのデータにアクセスしたか」を追跡し、コンプライアンス要件に対応する
+- 監査ログは機微な情報を含むため、閲覧権限と外部への持ち出しを管理する
 
 ### 2-7. Delta Sharing の安全な戦略
 
 **Delta Sharing** は、データをコピーせずに組織外・組織内の相手とライブデータを共有するオープンプロトコル。
+
+> [!NOTE] 名称
+> 参照日時点の Azure Databricks ドキュメントでは **OpenSharing** という名称が使われている。試験ガイドの表記は Delta Sharing。
 
 | 用語 | 意味 |
 |---|---|
@@ -185,7 +251,17 @@ ALTER TABLE sales.orders ALTER COLUMN amount COMMENT '税抜金額（円）';
 | 共有方式 | 受信者 | 備考 |
 |---|---|---|
 | **Databricks 間** | UC 対応の Databricks ワークスペース | 資格情報の受け渡し不要、制御しやすい |
-| **オープン共有** | 任意のクライアント（Spark、Power BI、pandas 等） | トークン／資格情報ファイルで接続 |
+| **オープン共有** | 任意のクライアント（Spark、Power BI、pandas 等） | ベアラートークン（資格情報ファイル）または **OIDC フェデレーション**で認証。共有データは読み取り専用 |
+
+- 受信者の作成には、メタストア管理者または `CREATE RECIPIENT` 権限が必要
+- ベアラートークンの有効期間は**作成から最長 1 年**。2026-02-25 より前に発行された長期・無期限トークンは 2027-02-25 に失効するため、ローテーションを計画する
+
+```sql
+CREATE SHARE sales_share;
+ALTER SHARE sales_share ADD TABLE prod_share.sales.orders;
+CREATE RECIPIENT partner_a;                       -- オープン共有（トークン）
+GRANT SELECT ON SHARE sales_share TO RECIPIENT partner_a;
+```
 
 **安全な設計の要点**
 - **共有対象を最小限**に（必要なテーブル・パーティションのみ）
@@ -218,7 +294,7 @@ ALTER TABLE sales.orders ALTER COLUMN amount COMMENT '税抜金額（円）';
 - 権限は**継承**され、グループへの付与が推奨
 - サービスプリンシパル（自動化の実行主体）と、マネージド ID（Azure リソース接続）の使い分け
 - 行フィルター／列マスクは関数ベース、ABAC はタグ + ポリシーで大規模適用
-- ABAC・リネージ・Delta Sharing は 2026-10-19 版スキルに含まれる主要トピック
+- ABAC・リネージ・監査ログ・Delta Sharing は試験ガイドの Govern 区分に明記されている
 
 ---
 
@@ -230,4 +306,4 @@ ALTER TABLE sales.orders ALTER COLUMN amount COMMENT '税抜金額（円）';
 - [モジュール: Govern Unity Catalog objects](https://learn.microsoft.com/en-us/training/modules/govern-unity-catalog-objects/)
 - [Azure Databricks ドキュメント](https://learn.microsoft.com/en-us/azure/databricks/) / [Microsoft Entra ドキュメント](https://learn.microsoft.com/en-us/entra/)
 
-> **作成上の注記**: 構成・学習目標・試験スキルは Microsoft Learn の公式ページから取得。ユニット本文の細部（ABAC のポリシー構文、各プロパティ名など）は取得しておらず、一般的な仕様知識で補っているため、実装時は最新の公式ドキュメントで確認すること。
+> **作成上の注記**: 構成・学習目標はラーニングパス、出題範囲は試験ガイドに基づく。権限、シークレット、ABAC、保持、監査、共有の仕様は 2026-12-04 に公式ドキュメントと照合した。ベータ機能や名称は変わりやすいため、実装時は最新の公式ドキュメントで確認すること。

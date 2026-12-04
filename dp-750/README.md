@@ -2,6 +2,28 @@
 
 Microsoft Certified: Azure Databricks Data Engineer Associate（試験 DP-750）向けの日本語学習ノート。Microsoft Learn の 4 つのラーニングパスを、試験のスキル領域ごとに要点・比較表・コード例でまとめている。
 
+## ブラウザで見る（GitHub Pages）
+
+公開リポジトリの GitHub Pages から、HTML をブラウザでそのまま閲覧できます。いずれも単一ファイルで外部依存がありません。ファイルを保存したオフライン閲覧や、clone / pull したローカルファイルをブラウザで開くこともできます。
+
+- 学習ガイド: https://ryokn.github.io/azure-certs-study-ja/dp-750/dp-750-study-guide.html
+- 共有用練習問題: https://ryokn.github.io/azure-certs-study-ja/dp-750/dp-750-mock-exam.html
+
+| ファイル | 役割 |
+|---|---|
+| `DP-750_1〜4_*.md` | **学習ノート正本（Markdown）**。内容の修正・追記は必ずここで行う |
+| [`dp-750-study-guide.html`](https://ryokn.github.io/azure-certs-study-ja/dp-750/dp-750-study-guide.html) | 学習ガイド閲覧用 HTML（単一ファイル・外部依存なし・スマホ対応・図表入り）。正本から自動生成 |
+| [`dp-750-mock-exam.html`](https://ryokn.github.io/azure-certs-study-ja/dp-750/dp-750-mock-exam.html) | 共有用練習問題 HTML（10問×5セット＝全50問、単一選択33問・複数選択17問、オフライン動作） |
+| `scripts/build_html.py` | 学習ガイド 正本 → HTML の再生成（`python3 scripts/build_html.py`） |
+| `scripts/mock_exam_data.json` | 練習問題（全50問）の構造化データ |
+| `scripts/build_mock_exam.py` | 練習問題 HTML の生成と自動品質検証（`python3 scripts/build_mock_exam.py`、node が必要） |
+
+学習ガイド HTML の検証は、リポジトリ直下で `python3 gh-300/scripts/validate_html.py dp-750/dp-750-study-guide.html` を実行します。ビルドスクリプトは `gh-300/scripts/` の変換処理と画面を再利用しています。
+
+## 出題範囲との照合
+
+一次情報: Microsoft Learn DP-750 Study Guide「Skills measured as of March 11, 2026」（ページ最終更新 2026-10-28、参照日 2026-12-04）。4 領域と配点は下の「ノート一覧」のとおりです。製品ドキュメントでは、試験ガイドと異なる名称（Declarative Automation Bundles、OpenSharing など）が使われているものがあります。
+
 ## ノート一覧
 
 | # | ノート | 試験ウェイト |
@@ -22,4 +44,4 @@ Microsoft Certified: Azure Databricks Data Engineer Associate（試験 DP-750）
 
 - [DP-750 スタディガイド](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-750)
 
-> 各ノートの細部は一般的な仕様知識で補っている箇所がある。最新の仕様は公式ドキュメントで確認すること。
+> 主要な仕様は 2026-12-04 に公式ドキュメントと照合したが、UI の細部などは一般的な仕様知識で補っている箇所がある。最新の仕様は公式ドキュメントで確認すること。
