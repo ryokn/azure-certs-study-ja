@@ -32,6 +32,24 @@ AI-103、SC-100、GH-600 は Markdown の学習ノートのみで、対応する
 | Cloud and AI Security Engineer Associate（SC-500） | [`sc-500/`](sc-500/) | [学習ガイド](https://ryokn.github.io/azure-certs-study-ja/sc-500/sc-500-study-guide.html) / [練習問題](https://ryokn.github.io/azure-certs-study-ja/sc-500/sc-500-mock-exam.html) | このリポジトリで作成 | — |
 | GitHub Certified: Agentic AI Developer（GH-600） | [`gh-600/`](gh-600/) | HTML なし（[正本 Markdown](gh-600/GH-600_Agentic_AI_Developer_学習ガイド.md)） | [GH-600](https://github.com/ryokn/GH-600) | 公開 |
 
+## 共通ビルドツール（`tools/`）
+
+学習ガイド HTML と練習問題 HTML の生成・検証に使う共通処理は、リポジトリ直下の [`tools/`](tools/) にあります。Python 標準ライブラリのみで動き、出力は外部依存のない単一 HTML です（練習問題の検証には node が必要）。各試験の `scripts/` には、その試験の図解・データ・文言を持つ薄いスクリプトだけを置き、試験ディレクトリ同士は参照しません。
+
+| ファイル | 役割 |
+|----------|------|
+| `tools/guide.py` | Markdown → 学習ガイド HTML の変換と SVG 図解の部品 |
+| `tools/guide.css` / `tools/guide.js` | 学習ガイドの見た目（Microsoft Learn 風）と、目次・チェックボックス保存の動作 |
+| `tools/mock_exam.py` / `tools/mock_exam.css` | 練習問題の画面・データ検証・HTML 検証・動作スモークテスト |
+| `tools/validate_html.py` | 学習ガイド HTML の検証（タグ整合・未変換 Markdown・文字化け・SVG・外部依存・アンカー） |
+
+```bash
+python3 gh-300/scripts/build_html.py && python3 gh-300/scripts/build_mock_exam.py
+python3 dp-750/scripts/build_html.py && python3 dp-750/scripts/build_mock_exam.py
+python3 sc-500/scripts/build_html.py && python3 sc-500/scripts/build_mock_exam.py
+python3 tools/validate_html.py gh-300/gh-300-study-guide.html   # dp-750 / sc-500 も同様
+```
+
 ## 同じ試験の扱い
 
 DP-750 は 2 系統あり、本文の重複はほとんどないため両方残しています。
