@@ -2,74 +2,173 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="dp-750/scripts/build_html.py">
-<title>DP-750 学習ガイド（Azure Databricks Data Engineer Associate）</title><style>
-:root{--bg:#f6f7fb;--card:#fff;--ink:#1f2937;--mute:#64748b;--line:#e2e8f0;--acc:#2563eb;--trap:#dc2626;--tip:#059669;--warn:#d97706;--note:#2563eb}
-@media (prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#111827;--ink:#e5e7eb;--mute:#94a3b8;--line:#334155}
- figure{background:#f8fafc!important} code{background:#1e293b!important;color:#e2e8f0!important}
- th{background:#1e293b!important} tr:nth-child(even) td{background:#0b1220!important}}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
-.layout{display:grid;grid-template-columns:300px minmax(0,1fr);max-width:1320px;margin:0 auto}
-nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:18px 14px;border-right:1px solid var(--line);background:var(--card)}
-nav.toc h2{font-size:15px;margin:0 0 10px;color:var(--mute)}
+<title>DP-750 学習ガイド（Azure Databricks Data Engineer Associate）</title><style>/* ============================================================
+   Template A — "Microsoft Learn 風ドキュメント"
+   左サイドバー目次＋白地の本文。枠線と影を最小限にし、罫線と余白で区切る。
+   変換スクリプトが出力するクラス名のみを使用（HTML 変更なしで差し替え可能）。
+   ============================================================ */
+
+:root{
+  --bg:#ffffff; --side:#f7f8fa; --surface:#ffffff; --subtle:#f3f5f8;
+  --ink:#1b1a19; --ink-2:#3b3a39; --mute:#605e5c; --faint:#8a8886;
+  --line:#e1dfdd; --line-2:#edebe9;
+  --acc:#0f6cbd; --acc-hover:#115ea3; --acc-soft:#eaf3fc;
+  --trap:#c4314b; --trap-bg:#fdf3f4;
+  --tip:#0e700e;  --tip-bg:#f1faf1;
+  --warn:#8a6a00; --warn-bg:#fff9e5;
+  --note:#0f6cbd; --note-bg:#eff6fc;
+  --code-bg:#1b1f27; --code-ink:#e6e8ee;
+  --sidebar-w:300px;
+  --sans:"Segoe UI","Segoe UI Variable","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;
+  --mono:"Cascadia Code",Consolas,"SFMono-Regular",Menlo,"Noto Sans Mono CJK JP",ui-monospace,monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.85 var(--sans);-webkit-text-size-adjust:100%;
+  line-break:normal}
+a{color:var(--acc);text-decoration:none;text-underline-offset:3px}
+a:hover{text-decoration:underline;color:var(--acc-hover)}
+strong{font-weight:700}
+
+/* ---------- レイアウト ---------- */
+.layout{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);align-items:start}
+main{min-width:0;max-width:1000px;padding:40px clamp(24px,4.5vw,72px) 96px;margin-inline:auto;width:100%}
+
+/* ---------- 左サイドバー目次 ---------- */
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;overscroll-behavior:contain;
+  padding:32px 18px 40px 24px;background:var(--side);border-right:1px solid var(--line-2);
+  scrollbar-width:thin}
+nav.toc h2{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mute);margin:0 0 14px;padding:0 0 0 12px}
 nav.toc ol{list-style:none;margin:0;padding:0}
-nav.toc>ol>li{margin:0 0 8px}
-nav.toc a{color:var(--ink);text-decoration:none;display:block;border-radius:8px;padding:6px 8px}
-nav.toc a:hover,nav.toc a.active{background:rgba(37,99,235,.10)}
-nav.toc .ct{font-weight:700;font-size:14px;line-height:1.5}
-nav.toc .tb{display:flex;gap:6px;margin-top:3px}
-nav.toc ol ol a{font-size:12.5px;color:var(--mute);padding:2px 8px 2px 18px}
-nav.toc details summary{cursor:pointer;font-size:12px;color:var(--mute);padding-left:8px}
-main{padding:24px clamp(14px,3vw,40px) 80px;min-width:0}
-.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb 60%,#7c3aed);color:#fff;border-radius:18px;padding:26px 24px;margin-bottom:22px}
-.hero h1{margin:0 0 6px;font-size:clamp(22px,4vw,32px);line-height:1.35}.hero .sub{margin:0;opacity:.95}.hero .src{margin:10px 0 0;font-size:12.5px;opacity:.85}
-.hero a{color:#fff}
-.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 22px}
-.overview a{display:block;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:12px;padding:10px 12px;color:var(--ink);text-decoration:none}
-.overview a:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}.overview .on{font-size:12px;color:var(--mute)}.overview .ot{font-weight:700;font-size:14px;line-height:1.45}
-section.chapter{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px clamp(14px,3vw,30px) 22px;margin:0 0 22px}
-h2{font-size:clamp(20px,3vw,26px);border-bottom:3px solid var(--acc);padding-bottom:6px;margin:22px 0 8px}
-h3{font-size:19px;margin:28px 0 8px;padding-left:10px;border-left:5px solid var(--acc)}
-h4{font-size:16.5px;margin:22px 0 6px;color:#1d4ed8}
-.badges{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
-.b-weight,.b-label{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
-.b-weight{background:#1d4ed8;color:#fff}.b-label{background:#fee2e2;color:#991b1b}
-.new{display:inline-block;font-size:11px;font-weight:700;background:#f59e0b;color:#fff;border-radius:6px;padding:0 6px;margin:0 3px;vertical-align:2px}
-.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{background:#f1f5f9;position:sticky;top:0;white-space:nowrap}tr:nth-child(even) td{background:#fafbfd}
-code{background:#eef2ff;color:#1e3a8a;border-radius:5px;padding:1px 5px;font:0.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-word}
-pre.code{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.6;position:relative}
-pre.code code{background:none!important;color:inherit!important;padding:0;word-break:normal}
-pre.code[data-lang]:not([data-lang=""])::before{content:attr(data-lang);position:absolute;top:6px;right:10px;font-size:11px;color:#94a3b8}
-figure{margin:14px 0;padding:10px;background:#f8fafc;border:1px solid var(--line);border-radius:14px}
+nav.toc>ol>li{margin:0 0 2px}
+nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:7px 10px 7px 12px;
+  border-left:3px solid transparent;border-radius:0 4px 4px 0;transition:background .12s}
+nav.toc a:hover{background:#eceef2;text-decoration:none}
+nav.toc a.active{background:var(--acc-soft);border-left-color:var(--acc);color:var(--acc-hover)}
+nav.toc .ct{font-weight:600;font-size:14px;line-height:1.55;word-break:auto-phrase}
+nav.toc .tb{display:flex;gap:8px;align-items:center;margin-top:2px;font-size:12px;color:var(--mute)}
+nav.toc details{margin:2px 0 6px}
+nav.toc details summary{cursor:pointer;list-style:none;font-size:12px;color:var(--mute);padding:3px 0 3px 15px}
+nav.toc details summary::-webkit-details-marker{display:none}
+nav.toc details summary::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg) translateY(-1px);transition:transform .15s}
+nav.toc details[open] summary::before{transform:rotate(45deg) translate(-1px,-1px)}
+nav.toc ol ol{margin:2px 0 4px 15px;border-left:1px solid var(--line)}
+nav.toc ol ol a{font-size:13px;font-weight:400;color:var(--mute);padding:4px 8px 4px 14px;border-left:0;border-radius:4px}
+nav.toc ol ol a:hover{color:var(--ink)}
+
+/* ---------- ヒーロー（Learn 風: 白地＋下罫線） ---------- */
+.hero{background:none;color:var(--ink);padding:0 0 28px;margin:0 0 28px;border-bottom:1px solid var(--line);border-radius:0}
+.hero::before{content:"Microsoft 認定試験対策";display:block;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--acc);margin-bottom:10px}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,3.2vw,40px);font-weight:600;line-height:1.3;letter-spacing:.01em}
+.hero .sub{margin:0;font-size:17px;color:var(--ink-2);line-height:1.6}
+.hero .src{margin:14px 0 0;font-size:12.5px;color:var(--mute);line-height:1.7}
+.hero a{color:var(--acc)}
+
+/* ---------- 章の一覧（目次リスト風） ---------- */
+.overview{display:grid;grid-template-columns:1fr;gap:0;margin:0 0 48px}
+.overview a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:8px;
+  padding:12px 8px;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);text-decoration:none}
+.overview a:hover{background:var(--subtle);text-decoration:none}
+.overview .on{font-size:17px;font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+.overview .ot{font-weight:600;font-size:15.5px;line-height:1.5}
+.overview .tb{display:flex;gap:10px;align-items:center}
+
+/* ---------- バッジ（控えめなアウトライン） ---------- */
+.b-weight,.b-label{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:0 7px;white-space:nowrap;line-height:1.7}
+.b-weight{background:var(--acc-soft);color:var(--acc-hover)}
+.b-label{background:transparent;color:var(--mute);border:1px solid var(--line)}
+nav.toc .b-weight{background:none;color:var(--mute);padding:0;font-weight:500;font-variant-numeric:tabular-nums}
+nav.toc .b-label{border:0;padding:0;color:var(--faint);font-weight:400}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 20px}
+.new{display:inline-block;font-size:11px;font-weight:600;background:var(--warn-bg);color:#6b5300;border:1px solid #f2d675;border-radius:4px;padding:0 5px;margin:0 3px;vertical-align:2px}
+
+/* ---------- 章・見出し ---------- */
+section.chapter{background:none;border:0;border-radius:0;padding:0;margin:0 0 64px}
+section.chapter+section.chapter{padding-top:40px;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,2.4vw,30px);font-weight:600;line-height:1.4;border:0;padding:0;margin:0 0 8px}
+h3{font-size:22px;font-weight:600;line-height:1.45;margin:44px 0 12px;padding:0;border:0}
+h4{font-size:18px;font-weight:600;line-height:1.5;margin:32px 0 10px;color:var(--ink)}
+p{margin:0 0 14px}
+main li{margin:3px 0}
+main ul,main ol{padding-left:1.5em}
+main li::marker{color:var(--mute)}
+
+/* ---------- 表 ---------- */
+.tbl{overflow-x:auto;margin:16px 0 20px;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.7}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+th{background:var(--subtle);color:var(--ink);font-weight:600;position:sticky;top:0;white-space:nowrap;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#fafbfc}
+
+/* ---------- コード ---------- */
+code{background:var(--subtle);color:#242424;border:1px solid var(--line-2);border-radius:4px;padding:0 5px;
+  font:.875em/1.6 var(--mono);word-break:break-word}
+pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:6px;padding:16px 18px;overflow-x:auto;
+  font-size:13.5px;line-height:1.65;position:relative;margin:16px 0}
+pre.code code{background:none!important;color:inherit!important;border:0;padding:0;word-break:normal;font-size:inherit}
+pre.code[data-lang]:not([data-lang=""])::before{content:attr(data-lang);position:absolute;top:6px;right:12px;font-size:11px;color:#9aa3b2}
+
+/* ---------- 図 ---------- */
+figure{margin:20px 0 12px;padding:20px;background:#fbfcfd;border:1px solid var(--line-2);border-radius:6px}
 svg.fig{width:100%;height:auto;display:block}
-p.figcap{background:rgba(37,99,235,.07);border-radius:10px;padding:8px 12px;font-size:14.5px}
-.callout{border-radius:12px;padding:10px 14px;margin:14px 0;border:1px solid;border-left-width:7px}
-.callout .ct{font-weight:700;margin-bottom:4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.callout .ck{font-size:12px;color:#fff;border-radius:6px;padding:1px 8px}
-.callout p{margin:6px 0}.callout ul{margin:6px 0;padding-left:1.3em}
-.callout.trap{background:#fef2f2;border-color:#fca5a5;border-left-color:var(--trap)}.callout.trap .ck{background:var(--trap)}
-.callout.tip{background:#ecfdf5;border-color:#6ee7b7;border-left-color:var(--tip)}.callout.tip .ck{background:var(--tip)}
-.callout.warn{background:#fffbeb;border-color:#fcd34d;border-left-color:var(--warn)}.callout.warn .ck{background:var(--warn)}
-.callout.note,.callout.check{background:#eff6ff;border-color:#93c5fd;border-left-color:var(--note)}.callout.note .ck,.callout.check .ck{background:var(--note)}
-@media (prefers-color-scheme:dark){.callout{color:#1f2937}.callout a{color:#1d4ed8}h4{color:#93c5fd}}
-li.cb{list-style:none;margin-left:-1.2em}li.cb input{transform:scale(1.15);margin-right:6px}
-a{color:var(--acc)}
+p.figcap{background:none;border-left:3px solid var(--acc);border-radius:0;padding:2px 0 2px 14px;font-size:14.5px;color:var(--ink-2);margin:0 0 20px}
+
+/* ---------- コールアウト（Learn のノート風） ---------- */
+.callout{border-radius:4px;padding:12px 16px 12px 18px;margin:18px 0;border:1px solid transparent;border-left-width:4px}
+.callout .ct{font-weight:600;margin-bottom:4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;color:var(--ink)}
+.callout .ck{font-size:inherit;font-weight:700;color:inherit;background:none;border-radius:0;padding:0}
+.callout .ck::after{content:"："}
+.callout p{margin:4px 0}.callout ul,.callout ol{margin:4px 0;padding-left:1.3em}
+.callout.trap{background:var(--trap-bg);border-left-color:var(--trap)}
+.callout.trap .ck{color:var(--trap)}
+.callout.tip{background:var(--tip-bg);border-left-color:var(--tip)}
+.callout.tip .ck{color:var(--tip)}
+.callout.warn{background:var(--warn-bg);border-left-color:#c9a200}
+.callout.warn .ck{color:#6b5300}
+.callout.note,.callout.check{background:var(--note-bg);border-left-color:var(--note)}
+.callout.note .ck,.callout.check .ck{color:var(--note)}
+
+/* ---------- チェックリスト ---------- */
+li.cb{list-style:none;margin-left:-1.4em}
+li.cb input{accent-color:var(--acc);transform:scale(1.1);margin-right:8px}
+
+/* ---------- モバイルのトップバー・上へ ---------- */
 .topbar{display:none}
-.totop{position:fixed;right:14px;bottom:14px;background:var(--acc);color:#fff;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-footer{color:var(--mute);font-size:12.5px;text-align:center;margin-top:30px}
+.totop{position:fixed;right:20px;bottom:20px;background:#fff;color:var(--ink-2);border:1px solid var(--line);
+  border-radius:4px;padding:6px 12px;text-decoration:none;font-size:12.5px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.totop:hover{background:var(--subtle);text-decoration:none}
+footer{color:var(--mute);font-size:12.5px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* ---------- モバイル ---------- */
 @media (max-width:900px){
- .layout{display:block}
- .topbar{display:flex;position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:10px 14px;align-items:center;justify-content:space-between}
- .topbar b{font-size:15px}.topbar button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 12px}
- nav.toc{display:none;position:fixed;inset:48px 0 0 0;height:auto;z-index:19;border-right:0}
- body.nav-open nav.toc{display:block}
- table{font-size:13.5px}
- .overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html{scroll-padding-top:60px}
+  .layout{display:block}
+  .topbar{display:flex;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 16px;align-items:center;justify-content:space-between}
+  .topbar b{font-size:15px;font-weight:600}
+  .topbar button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;padding:4px 14px}
+  nav.toc{display:none;position:fixed;inset:49px 0 0 0;height:auto;z-index:19;border-right:0;padding:20px 16px}
+  body.nav-open nav.toc{display:block}
+  main{padding:24px 18px 80px}
+  .hero{padding-bottom:20px;margin-bottom:20px}
+  .hero .sub{font-size:15.5px}
+  .overview a{grid-template-columns:56px minmax(0,1fr);row-gap:4px}
+  .overview .tb{grid-column:2}
+  table{font-size:13.5px}
+  th,td{padding:8px 10px}
+  figure{padding:10px}
 }
 @media print{nav.toc,.topbar,.totop{display:none}.layout{display:block}section.chapter{break-inside:auto}}
+
+/* template.js がデスクトップで details を開くので、開閉ラベルは隠す */
+@media (min-width:901px){nav.toc details>summary{display:none}}
+
+/* 段落末の孤立行（1〜2 文字だけの最終行）を減らす */
+main p,main li{text-wrap:pretty}
 </style></head>
 <body><div class="topbar"><b>DP-750 学習ガイド</b><button id="navbtn" type="button">目次</button></div>
 <div class="layout"><nav class="toc" aria-label="目次"><h2>目次（章・配点）</h2><ol><li><a href="#ch-0"><div class="ct">0 試験の全体像</div></a></li><li><a href="#ch-1"><div class="ct">1 環境のセットアップと構成</div><div class="tb"><span class="b-weight">15–20%</span><span class="b-label">領域 1</span></div></a><details><summary>節を表示</summary><ol><li><a href="#s-1">ラーニングパスの概要</a></li><li><a href="#s-3">モジュール構成</a></li><li><a href="#s-4">モジュール 1: Explore Azure Databricks</a></li><li><a href="#s-8">モジュール 2: Understand Azure Databricks architecture</a></li><li><a href="#s-12">モジュール 3: Understand Azure Databricks integrations</a></li><li><a href="#s-14">モジュール 4: Select and configure compute in Azure Databricks</a></li><li><a href="#s-21">モジュール 5: Create and organize objects in Unity Catalog</a></li><li><a href="#s-28">まとめ: このスキル領域の重要ポイント</a></li><li><a href="#s-31">参考リソース</a></li></ol></details></li><li><a href="#ch-2"><div class="ct">2 Unity Catalog のセキュリティとガバナンス</div><div class="tb"><span class="b-weight">15–20%</span><span class="b-label">領域 2</span></div></a><details><summary>節を表示</summary><ol><li><a href="#s-32">ラーニングパスの概要</a></li><li><a href="#s-34">モジュール構成</a></li><li><a href="#s-35">モジュール 1: Secure Unity Catalog objects</a></li><li><a href="#s-43">モジュール 2: Govern Unity Catalog objects</a></li><li><a href="#s-52">まとめ: このスキル領域の重要ポイント</a></li><li><a href="#s-55">参考リソース</a></li></ol></details></li><li><a href="#ch-3"><div class="ct">3 データの準備と処理</div><div class="tb"><span class="b-weight">30–35%</span><span class="b-label">領域 3・重点</span></div></a><details><summary>節を表示</summary><ol><li><a href="#s-56">ラーニングパスの概要</a></li><li><a href="#s-58">モジュール構成</a></li><li><a href="#s-59">モジュール 1: Design and implement data modeling</a></li><li><a href="#s-71">モジュール 2: Ingest data into Unity Catalog</a></li><li><a href="#s-79">モジュール 3: Cleanse, transform, and load data into Unity Catalog</a></li><li><a href="#s-86">モジュール 4: Implement and manage data quality constraints</a></li><li><a href="#s-91">まとめ: ラーニングパス全体の重要ポイント</a></li><li><a href="#s-94">参考リソース</a></li></ol></details></li><li><a href="#ch-4"><div class="ct">4 パイプラインとワークロードのデプロイと保守</div><div class="tb"><span class="b-weight">30–35%</span><span class="b-label">領域 4・重点</span></div></a><details><summary>節を表示</summary><ol><li><a href="#s-95">ラーニングパスの概要</a></li><li><a href="#s-97">モジュール構成</a></li><li><a href="#s-98">モジュール 1: Design and implement data pipelines</a></li><li><a href="#s-106">モジュール 2: Implement Lakeflow Jobs</a></li><li><a href="#s-112">モジュール 3: Implement development lifecycle processes in Azure Databricks</a></li><li><a href="#s-120">モジュール 4: Monitor, troubleshoot and optimize workloads</a></li><li><a href="#s-128">まとめ: ラーニングパス全体の重要ポイント</a></li><li><a href="#s-131">参考リソース</a></li></ol></details></li></ol></nav><main><header class="hero"><h1>DP-750 学習ガイド</h1><p class="sub">Implementing Data Engineering Solutions Using Azure Databricks</p><p class="src">一次情報: Microsoft Learn DP-750 Study Guide「Skills measured as of March 11, 2026」（ページ最終更新 2026-10-28）と Azure Databricks ドキュメント／参照日 2026-12-04</p></header><div class="overview"><a href="#ch-0"><div class="on">0</div><div class="ot">試験の全体像</div></a><a href="#ch-1"><div class="on">1</div><div class="ot">環境のセットアップと構成</div><div class="tb"><span class="b-weight">15–20%</span><span class="b-label">領域 1</span></div></a><a href="#ch-2"><div class="on">2</div><div class="ot">Unity Catalog のセキュリティとガバナンス</div><div class="tb"><span class="b-weight">15–20%</span><span class="b-label">領域 2</span></div></a><a href="#ch-3"><div class="on">3</div><div class="ot">データの準備と処理</div><div class="tb"><span class="b-weight">30–35%</span><span class="b-label">領域 3・重点</span></div></a><a href="#ch-4"><div class="on">4</div><div class="ot">パイプラインとワークロードのデプロイと保守</div><div class="tb"><span class="b-weight">30–35%</span><span class="b-label">領域 4・重点</span></div></a></div><section class="chapter" id="ch-0"><h2>0 試験の全体像</h2><figure><svg class="fig" viewBox="0 0 800 258" role="img" aria-label="出題ドメインと配点の棒グラフ" xmlns="http://www.w3.org/2000/svg" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans CJK JP','Noto Sans JP','Yu Gothic',Meiryo,sans-serif"><defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs><text x="400" y="25" font-size="17" font-weight="bold" fill="#1f2937" text-anchor="middle">出題ドメインと配点（Skills measured as of March 11, 2026）</text><text x="252" y="69" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="end">1 環境のセットアップ</text><rect x="264" y="48" width="180" height="30" rx="6" fill="#2563eb"/><rect x="444" y="48" width="60" height="30" rx="6" fill="#2563eb" opacity="0.35"/><text x="514" y="69" font-size="14" font-weight="bold" fill="#2563eb" text-anchor="start">15–20%</text><text x="252" y="113" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="end">2 セキュリティとガバナンス</text><rect x="264" y="92" width="180" height="30" rx="6" fill="#7c3aed"/><rect x="444" y="92" width="60" height="30" rx="6" fill="#7c3aed" opacity="0.35"/><text x="514" y="113" font-size="14" font-weight="bold" fill="#7c3aed" text-anchor="start">15–20%</text><text x="252" y="157" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="end">3 データの準備と処理</text><rect x="264" y="136" width="360" height="30" rx="6" fill="#059669"/><rect x="624" y="136" width="60" height="30" rx="6" fill="#059669" opacity="0.35"/><text x="694" y="157" font-size="14" font-weight="bold" fill="#059669" text-anchor="start">30–35%</text><text x="252" y="201" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="end">4 デプロイと保守</text><rect x="264" y="180" width="360" height="30" rx="6" fill="#ea580c"/><rect x="624" y="180" width="60" height="30" rx="6" fill="#ea580c" opacity="0.35"/><text x="694" y="201" font-size="14" font-weight="bold" fill="#ea580c" text-anchor="start">30–35%</text><text x="400" y="244" font-size="12.5" font-weight="normal" fill="#64748b" text-anchor="middle">濃い部分＝最小配点、薄い部分＝最大配点までの幅。合格はスケールスコア 700 以上</text></svg></figure><ul><li>4 章は試験の 4 つのスキル領域に対応する。配点の大きい 3・4 を重点的に確認する</li><li>試験ガイドの表記と製品ドキュメントの名称が異なるものがある（下表）。どちらの表記でも分かるようにする</li></ul><div class="tbl"><table><thead><tr><th>試験ガイドの表記</th><th>参照日時点の製品ドキュメント</th></tr></thead><tbody><tr><td>Databricks Asset Bundles</td><td>Declarative Automation Bundles</td></tr><tr><td>Lakeflow Spark Declarative Pipelines</td><td>Lakeflow pipelines の表記も使われる</td></tr><tr><td>Delta Sharing</td><td>OpenSharing</td></tr></tbody></table></div></section><section class="chapter" id="ch-1"><h2>1 環境のセットアップと構成</h2><div class="badges"><span class="b-weight">15–20%</span><span class="b-label">領域 1</span></div><aside class="callout note"><div class="ct"><span class="ck">メモ</span></div><p><strong>対象資格</strong>: Microsoft Certified: Azure Databricks Data Engineer Associate（試験 DP-750）</p><p><strong>レベル</strong>: 中級</p><p><strong>試験ウェイト</strong>: 15〜20%（スキル領域 1/4）</p><p><strong>元ラーニングパス</strong>: <a href="https://learn.microsoft.com/en-us/training/paths/azure-databricks-data-engineer-set-up-configure-environment/" target="_blank" rel="noopener">Set up and configure an Azure Databricks environment</a></p><p><strong>試験の出題範囲</strong>: <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-750" target="_blank" rel="noopener">DP-750 スタディガイド</a>（Skills measured as of March 11, 2026／ページ最終更新 2026-10-28／参照日 2026-12-04）</p></aside><h3 id="s-1">ラーニングパスの概要</h3><p>Azure Databricks のワークスペース作成から、アーキテクチャ（コントロールプレーンとコンピュートプレーン）、Microsoft サービスとの統合、コンピュートの選択・構成、そして Unity Catalog のオブジェクト整理までを扱う基礎パス。後続の3パス（セキュリティ・データ処理・デプロイ）の前提となる土台で、ウェイトは小さめだが、<strong>コンピュート種別の選択</strong>と <strong>Unity Catalog のオブジェクト作成・DDL</strong> は具体的な設計判断が問われやすい。</p><h4 id="s-2">前提条件</h4><ul><li>データ分析の基礎知識</li><li>クラウドストレージの基本的な理解</li><li>SQL とデータ整理の原則に関する知識</li></ul><h3 id="s-3">モジュール構成</h3><div class="tbl"><table><thead><tr><th>#</th><th>モジュール名</th><th>概要</th><th>主な試験対象</th></tr></thead><tbody><tr><td>1</td><td>Explore Azure Databricks</td><td>ワークスペース作成、ワークロード、主要概念、ガバナンス</td><td>背景知識</td></tr><tr><td>2</td><td>Understand Azure Databricks architecture</td><td>アカウント階層、プレーン構成、ストレージの種類</td><td>背景知識（設計判断の前提）</td></tr><tr><td>3</td><td>Understand Azure Databricks integrations</td><td>Fabric / Power BI / VS Code / Purview / Foundry 等との連携</td><td>背景知識</td></tr><tr><td>4</td><td>Select and configure compute</td><td>コンピュート種別、性能・機能設定、ライブラリ、権限</td><td><strong>コンピュートの選択と構成</strong></td></tr><tr><td>5</td><td>Create and organize objects in Unity Catalog</td><td>カタログ〜テーブルの作成、外部カタログ、Genie 指示</td><td><strong>Unity Catalog オブジェクトの作成と整理</strong></td></tr></tbody></table></div><aside class="callout note"><div class="ct"><span class="ck">メモ</span></div><p>試験スキルとして明示されているのはモジュール 4・5 の内容。モジュール 1〜3 は、4・5 の設計判断を理解するための前提知識として押さえる。</p></aside><h3 id="s-4">モジュール 1: Explore Azure Databricks</h3><h4 id="s-5">学習目標</h4><ul><li>Azure Databricks ワークスペースをプロビジョニングできる</li><li>Azure Databricks の主要ワークロードを識別できる</li></ul><h4 id="s-6">1-1. ワークロードと主要概念</h4><p>Azure Databricks は Apache Spark をベースとしたレイクハウス・プラットフォームで、次の用途を1つの基盤で扱う。</p><div class="tbl"><table><thead><tr><th>ワークロード</th><th>内容</th></tr></thead><tbody><tr><td>データエンジニアリング</td><td>ETL/ELT パイプライン、バッチ・ストリーミング処理</td></tr><tr><td>データウェアハウス / BI</td><td>SQL ウェアハウスによる分析クエリ、ダッシュボード</td></tr><tr><td>機械学習 / AI</td><td>モデル開発、MLflow、AI/BI Genie などの AI 機能</td></tr></tbody></table></div><p><strong>主要概念</strong>: ワークスペース（作業環境）、ノートブック、コンピュート、Delta Lake（ACID トランザクションを備えたテーブル形式）、Unity Catalog（ガバナンス基盤）。</p><h4 id="s-7">1-2. Unity Catalog と Microsoft Purview によるガバナンス</h4><ul><li><strong>Unity Catalog</strong>: Databricks 内のデータ・AI 資産を一元管理するメタストア（アクセス制御、リネージ、監査）</li><li><strong>Microsoft Purview</strong>: オンプレミス・マルチクラウド・SaaS を横断するデータガバナンス（スキャン、分類、データカタログ）</li><li>両者は補完関係。Databricks 内の細粒度制御は Unity Catalog、組織横断の発見・分類は Purview。</li></ul><h3 id="s-8">モジュール 2: Understand Azure Databricks architecture</h3><h4 id="s-9">学習目標</h4><ul><li>アカウント階層、コントロールプレーンとコンピュートプレーンの違いを説明できる</li><li>利用可能なストレージの種類を使い分けられる</li></ul><h4 id="s-10">2-1. アカウント階層とプレーン</h4><pre class="code" data-lang=""><code>Databricks アカウント
@@ -218,4 +317,7 @@ const KEY='dp750-guide-checks-v1';
 const boxes=[...document.querySelectorAll('li.cb input')];
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');boxes.forEach((b,i)=>{b.checked=!!saved[i];});}catch(e){}
 boxes.forEach(b=>b.addEventListener('change',()=>{try{localStorage.setItem(KEY,JSON.stringify(boxes.map(x=>x.checked)));}catch(e){}}));
+
+/* Template A 追加 JS: デスクトップではサイドバーの節一覧を最初から展開する（モバイルのドロワーは折りたたみのまま） */
+if (window.matchMedia('(min-width:901px)').matches) document.querySelectorAll('nav.toc details').forEach(d => d.open = true);
 </script></body></html>
