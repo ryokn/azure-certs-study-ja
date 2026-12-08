@@ -1,0 +1,167 @@
+/* ============================================================
+   Template A — "Microsoft Learn 風ドキュメント"
+   左サイドバー目次＋白地の本文。枠線と影を最小限にし、罫線と余白で区切る。
+   変換スクリプトが出力するクラス名のみを使用（HTML 変更なしで差し替え可能）。
+   ============================================================ */
+
+:root{
+  --bg:#ffffff; --side:#f7f8fa; --surface:#ffffff; --subtle:#f3f5f8;
+  --ink:#1b1a19; --ink-2:#3b3a39; --mute:#605e5c; --faint:#8a8886;
+  --line:#e1dfdd; --line-2:#edebe9;
+  --acc:#0f6cbd; --acc-hover:#115ea3; --acc-soft:#eaf3fc;
+  --trap:#c4314b; --trap-bg:#fdf3f4;
+  --tip:#0e700e;  --tip-bg:#f1faf1;
+  --warn:#8a6a00; --warn-bg:#fff9e5;
+  --note:#0f6cbd; --note-bg:#eff6fc;
+  --code-bg:#1b1f27; --code-ink:#e6e8ee;
+  --sidebar-w:300px;
+  --sans:"Segoe UI","Segoe UI Variable","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;
+  --mono:"Cascadia Code",Consolas,"SFMono-Regular",Menlo,"Noto Sans Mono CJK JP",ui-monospace,monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.85 var(--sans);-webkit-text-size-adjust:100%;
+  line-break:normal}
+a{color:var(--acc);text-decoration:none;text-underline-offset:3px}
+a:hover{text-decoration:underline;color:var(--acc-hover)}
+strong{font-weight:700}
+
+/* ---------- レイアウト ---------- */
+.layout{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);align-items:start}
+main{min-width:0;max-width:1000px;padding:40px clamp(24px,4.5vw,72px) 96px;margin-inline:auto;width:100%}
+
+/* ---------- 左サイドバー目次 ---------- */
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;overscroll-behavior:contain;
+  padding:32px 18px 40px 24px;background:var(--side);border-right:1px solid var(--line-2);
+  scrollbar-width:thin}
+nav.toc h2{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mute);margin:0 0 14px;padding:0 0 0 12px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 2px}
+nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:7px 10px 7px 12px;
+  border-left:3px solid transparent;border-radius:0 4px 4px 0;transition:background .12s}
+nav.toc a:hover{background:#eceef2;text-decoration:none}
+nav.toc a.active{background:var(--acc-soft);border-left-color:var(--acc);color:var(--acc-hover)}
+nav.toc .ct{font-weight:600;font-size:14px;line-height:1.55;word-break:auto-phrase}
+nav.toc .tb{display:flex;gap:8px;align-items:center;margin-top:2px;font-size:12px;color:var(--mute)}
+nav.toc details{margin:2px 0 6px}
+nav.toc details summary{cursor:pointer;list-style:none;font-size:12px;color:var(--mute);padding:3px 0 3px 15px}
+nav.toc details summary::-webkit-details-marker{display:none}
+nav.toc details summary::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg) translateY(-1px);transition:transform .15s}
+nav.toc details[open] summary::before{transform:rotate(45deg) translate(-1px,-1px)}
+nav.toc ol ol{margin:2px 0 4px 15px;border-left:1px solid var(--line)}
+nav.toc ol ol a{font-size:13px;font-weight:400;color:var(--mute);padding:4px 8px 4px 14px;border-left:0;border-radius:4px}
+nav.toc ol ol a:hover{color:var(--ink)}
+
+/* ---------- ヒーロー（Learn 風: 白地＋下罫線） ---------- */
+.hero{background:none;color:var(--ink);padding:0 0 28px;margin:0 0 28px;border-bottom:1px solid var(--line);border-radius:0}
+.hero::before{content:"Microsoft 認定試験対策";display:block;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--acc);margin-bottom:10px}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,3.2vw,40px);font-weight:600;line-height:1.3;letter-spacing:.01em}
+.hero .sub{margin:0;font-size:17px;color:var(--ink-2);line-height:1.6}
+.hero .src{margin:14px 0 0;font-size:12.5px;color:var(--mute);line-height:1.7}
+.hero a{color:var(--acc)}
+
+/* ---------- 章の一覧（目次リスト風） ---------- */
+.overview{display:grid;grid-template-columns:1fr;gap:0;margin:0 0 48px}
+.overview a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:8px;
+  padding:12px 8px;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);text-decoration:none}
+.overview a:hover{background:var(--subtle);text-decoration:none}
+.overview .on{font-size:17px;font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+.overview .ot{font-weight:600;font-size:15.5px;line-height:1.5}
+.overview .tb{display:flex;gap:10px;align-items:center}
+
+/* ---------- バッジ（控えめなアウトライン） ---------- */
+.b-weight,.b-label{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:0 7px;white-space:nowrap;line-height:1.7}
+.b-weight{background:var(--acc-soft);color:var(--acc-hover)}
+.b-label{background:transparent;color:var(--mute);border:1px solid var(--line)}
+nav.toc .b-weight{background:none;color:var(--mute);padding:0;font-weight:500;font-variant-numeric:tabular-nums}
+nav.toc .b-label{border:0;padding:0;color:var(--faint);font-weight:400}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 20px}
+.new{display:inline-block;font-size:11px;font-weight:600;background:var(--warn-bg);color:#6b5300;border:1px solid #f2d675;border-radius:4px;padding:0 5px;margin:0 3px;vertical-align:2px}
+
+/* ---------- 章・見出し ---------- */
+section.chapter{background:none;border:0;border-radius:0;padding:0;margin:0 0 64px}
+section.chapter+section.chapter{padding-top:40px;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,2.4vw,30px);font-weight:600;line-height:1.4;border:0;padding:0;margin:0 0 8px}
+h3{font-size:22px;font-weight:600;line-height:1.45;margin:44px 0 12px;padding:0;border:0}
+h4{font-size:18px;font-weight:600;line-height:1.5;margin:32px 0 10px;color:var(--ink)}
+p{margin:0 0 14px}
+main li{margin:3px 0}
+main ul,main ol{padding-left:1.5em}
+main li::marker{color:var(--mute)}
+
+/* ---------- 表 ---------- */
+.tbl{overflow-x:auto;margin:16px 0 20px;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.7}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+th{background:var(--subtle);color:var(--ink);font-weight:600;position:sticky;top:0;white-space:nowrap;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#fafbfc}
+
+/* ---------- コード ---------- */
+code{background:var(--subtle);color:#242424;border:1px solid var(--line-2);border-radius:4px;padding:0 5px;
+  font:.875em/1.6 var(--mono);word-break:break-word}
+pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:6px;padding:16px 18px;overflow-x:auto;
+  font-size:13.5px;line-height:1.65;position:relative;margin:16px 0}
+pre.code code{background:none!important;color:inherit!important;border:0;padding:0;word-break:normal;font-size:inherit}
+pre.code[data-lang]:not([data-lang=""])::before{content:attr(data-lang);position:absolute;top:6px;right:12px;font-size:11px;color:#9aa3b2}
+
+/* ---------- 図 ---------- */
+figure{margin:20px 0 12px;padding:20px;background:#fbfcfd;border:1px solid var(--line-2);border-radius:6px}
+svg.fig{width:100%;height:auto;display:block}
+p.figcap{background:none;border-left:3px solid var(--acc);border-radius:0;padding:2px 0 2px 14px;font-size:14.5px;color:var(--ink-2);margin:0 0 20px}
+
+/* ---------- コールアウト（Learn のノート風） ---------- */
+.callout{border-radius:4px;padding:12px 16px 12px 18px;margin:18px 0;border:1px solid transparent;border-left-width:4px}
+.callout .ct{font-weight:600;margin-bottom:4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;color:var(--ink)}
+.callout .ck{font-size:inherit;font-weight:700;color:inherit;background:none;border-radius:0;padding:0}
+.callout .ck::after{content:"："}
+.callout p{margin:4px 0}.callout ul,.callout ol{margin:4px 0;padding-left:1.3em}
+.callout.trap{background:var(--trap-bg);border-left-color:var(--trap)}
+.callout.trap .ck{color:var(--trap)}
+.callout.tip{background:var(--tip-bg);border-left-color:var(--tip)}
+.callout.tip .ck{color:var(--tip)}
+.callout.warn{background:var(--warn-bg);border-left-color:#c9a200}
+.callout.warn .ck{color:#6b5300}
+.callout.note,.callout.check{background:var(--note-bg);border-left-color:var(--note)}
+.callout.note .ck,.callout.check .ck{color:var(--note)}
+
+/* ---------- チェックリスト ---------- */
+li.cb{list-style:none;margin-left:-1.4em}
+li.cb input{accent-color:var(--acc);transform:scale(1.1);margin-right:8px}
+
+/* ---------- モバイルのトップバー・上へ ---------- */
+.topbar{display:none}
+.totop{position:fixed;right:20px;bottom:20px;background:#fff;color:var(--ink-2);border:1px solid var(--line);
+  border-radius:4px;padding:6px 12px;text-decoration:none;font-size:12.5px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.totop:hover{background:var(--subtle);text-decoration:none}
+footer{color:var(--mute);font-size:12.5px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* ---------- モバイル ---------- */
+@media (max-width:900px){
+  html{scroll-padding-top:60px}
+  .layout{display:block}
+  .topbar{display:flex;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 16px;align-items:center;justify-content:space-between}
+  .topbar b{font-size:15px;font-weight:600}
+  .topbar button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;padding:4px 14px}
+  nav.toc{display:none;position:fixed;inset:49px 0 0 0;height:auto;z-index:19;border-right:0;padding:20px 16px}
+  body.nav-open nav.toc{display:block}
+  main{padding:24px 18px 80px}
+  .hero{padding-bottom:20px;margin-bottom:20px}
+  .hero .sub{font-size:15.5px}
+  .overview a{grid-template-columns:56px minmax(0,1fr);row-gap:4px}
+  .overview .tb{grid-column:2}
+  table{font-size:13.5px}
+  th,td{padding:8px 10px}
+  figure{padding:10px}
+}
+@media print{nav.toc,.topbar,.totop{display:none}.layout{display:block}section.chapter{break-inside:auto}}
+
+/* template.js がデスクトップで details を開くので、開閉ラベルは隠す */
+@media (min-width:901px){nav.toc details>summary{display:none}}
+
+/* 段落末の孤立行（1〜2 文字だけの最終行）を減らす */
+main p,main li{text-wrap:pretty}

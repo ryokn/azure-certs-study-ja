@@ -6,13 +6,12 @@
 出力:    sc-500/sc-500-mock-exam.html（単一ファイル・外部依存なし）
 検証に 1 つでも FAIL があれば終了コード 1。node が必要（JS の構文チェックとスモークテスト）。
 
-画面（CSS / JS）、HTML の検証、データ検証の補助は gh-300/scripts/build_mock_exam.py を再利用し、
+画面（CSS / JS）、HTML の検証、データ検証の補助は共通ツール tools/mock_exam.py を使い、
 ここでは SC-500 の合格基準（構成・配点比・選択肢のバランス）と差し替え箇所だけを持つ。
 """
 from __future__ import annotations
 
 import html
-import importlib.util
 import json
 import sys
 from collections import Counter, defaultdict
@@ -29,15 +28,14 @@ SETS, PER_SET = 5, 10
 WEIGHTS = {"D1": (20, 25), "D2": (25, 30), "D3": (20, 25), "D4": (20, 25)}
 
 sys.dont_write_bytecode = True
-_spec = importlib.util.spec_from_file_location("gh300_mock", ROOT.parent / "gh-300" / "scripts" / "build_mock_exam.py")
-base = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(base)
+sys.path.insert(0, str(ROOT.parent / "tools"))
+import mock_exam as base  # noqa: E402
 base.STORAGE_KEY = STORAGE_KEY
 check = base.check
 
 
 def replace_once(text: str, old: str, new: str) -> str:
-    assert old in text, f"gh-300 側のテンプレートが変わった: {old!r}"
+    assert old in text, f"tools/mock_exam.py 側のテンプレートが変わった: {old!r}"
     return text.replace(old, new)
 
 

@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""生成 HTML の検証: タグ整合 / 未変換 Markdown / 文字化け / SVG の XML 妥当性 / 外部依存 / アンカー整合。"""
+"""共通ツール: 生成 HTML の検証（タグ整合 / 未変換 Markdown / 文字化け / SVG の XML 妥当性 / 外部依存 / アンカー整合）。
+
+使い方（リポジトリ直下で）:
+    python3 tools/validate_html.py gh-300/gh-300-study-guide.html
+    python3 tools/validate_html.py dp-750/dp-750-study-guide.html
+    python3 tools/validate_html.py sc-500/sc-500-study-guide.html
+引数を省略すると gh-300/gh-300-study-guide.html を検証する。
+"""
 import re, sys
 from html.parser import HTMLParser
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
-path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "gh-300-study-guide.html"
+path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "gh-300" / "gh-300-study-guide.html"
 src = path.read_text(encoding="utf-8")
 errors, warns = [], []
 VOID = {"meta", "br", "img", "input", "hr", "link", "path", "rect", "circle", "line", "stop"}

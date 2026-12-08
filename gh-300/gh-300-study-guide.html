@@ -2,174 +2,173 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="scripts/build_html.py (source: gh-300-study-guide.md)">
-<title>GH-300（GitHub Copilot）直前対策ガイド</title><style>
-:root{color-scheme:light dark;
---bg:#fff;--side:#f6f6f9;--soft:#f4f4f8;--ink:#1d1b26;--mute:#5d5a6b;--line:#e4e3ea;--line2:#c9c7d4;
---acc:#5a3fd1;--acc-soft:#eeebfc;--hero:#251c4d;--code-bg:#1b1830;--code-ink:#e8e6f4;
---trap:#b4232a;--trap-bg:#fdf3f3;--tip:#0a7350;--tip-bg:#eff9f4;--warn:#955a00;--warn-bg:#fff8e8;--note:#2b5fb8;--note-bg:#f1f6fd}
-@media screen and (prefers-color-scheme:dark){:root{
---bg:#15141c;--side:#1b1a24;--soft:#201e2b;--ink:#e6e4ee;--mute:#a19db3;--line:#302e3f;--line2:#48455c;
---acc:#a996ff;--acc-soft:#2b2548;--hero:#271f52;--code-bg:#0e0d15;--code-ink:#e3e1f0;
---trap:#ff8f8f;--trap-bg:#2b1b22;--tip:#62d3a7;--tip-bg:#152820;--warn:#f0bb57;--warn-bg:#2a2317;--note:#8db8ff;--note-bg:#192237}}
-*{box-sizing:border-box}
-html{scroll-padding-top:20px}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;-webkit-text-size-adjust:100%;line-break:strict;overflow-wrap:break-word}
-a{color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-strong{font-weight:700}
-.layout{display:grid;grid-template-columns:clamp(248px,24vw,312px) minmax(0,1fr);max-width:1360px;margin:0 auto}
+<title>GH-300（GitHub Copilot）直前対策ガイド</title><style>/* ============================================================
+   Template A — "Microsoft Learn 風ドキュメント"
+   左サイドバー目次＋白地の本文。枠線と影を最小限にし、罫線と余白で区切る。
+   変換スクリプトが出力するクラス名のみを使用（HTML 変更なしで差し替え可能）。
+   ============================================================ */
 
-/* 目次 */
-nav.toc{position:sticky;top:0;height:100vh;overflow:auto;overscroll-behavior:contain;padding:24px 14px 40px;background:var(--side);border-right:1px solid var(--line);scrollbar-width:thin}
-nav.toc h2{font-size:13px;font-weight:700;margin:0 8px 14px;padding:0;border:0;color:var(--mute)}
+:root{
+  --bg:#ffffff; --side:#f7f8fa; --surface:#ffffff; --subtle:#f3f5f8;
+  --ink:#1b1a19; --ink-2:#3b3a39; --mute:#605e5c; --faint:#8a8886;
+  --line:#e1dfdd; --line-2:#edebe9;
+  --acc:#0f6cbd; --acc-hover:#115ea3; --acc-soft:#eaf3fc;
+  --trap:#c4314b; --trap-bg:#fdf3f4;
+  --tip:#0e700e;  --tip-bg:#f1faf1;
+  --warn:#8a6a00; --warn-bg:#fff9e5;
+  --note:#0f6cbd; --note-bg:#eff6fc;
+  --code-bg:#1b1f27; --code-ink:#e6e8ee;
+  --sidebar-w:300px;
+  --sans:"Segoe UI","Segoe UI Variable","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;
+  --mono:"Cascadia Code",Consolas,"SFMono-Regular",Menlo,"Noto Sans Mono CJK JP",ui-monospace,monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.85 var(--sans);-webkit-text-size-adjust:100%;
+  line-break:normal}
+a{color:var(--acc);text-decoration:none;text-underline-offset:3px}
+a:hover{text-decoration:underline;color:var(--acc-hover)}
+strong{font-weight:700}
+
+/* ---------- レイアウト ---------- */
+.layout{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);align-items:start}
+main{min-width:0;max-width:1000px;padding:40px clamp(24px,4.5vw,72px) 96px;margin-inline:auto;width:100%}
+
+/* ---------- 左サイドバー目次 ---------- */
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;overscroll-behavior:contain;
+  padding:32px 18px 40px 24px;background:var(--side);border-right:1px solid var(--line-2);
+  scrollbar-width:thin}
+nav.toc h2{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mute);margin:0 0 14px;padding:0 0 0 12px}
 nav.toc ol{list-style:none;margin:0;padding:0}
-nav.toc>ol>li{padding:4px 0;border-top:1px solid var(--line)}
-nav.toc a{display:block;color:inherit;text-decoration:none;border-radius:6px;padding:7px 8px;overflow-wrap:break-word}
-nav.toc a:hover{background:var(--acc-soft)}
-nav.toc a.active{background:var(--acc-soft);box-shadow:inset 3px 0 var(--acc)}
-nav.toc a.active .ct{color:var(--acc)}
-nav.toc .ct{font-weight:700;font-size:13.5px;line-height:1.55}
-nav.toc .tb{display:flex;gap:6px;margin-top:4px}
-nav.toc .b-weight,nav.toc .b-label{font-size:11px;line-height:1.7;padding:0 7px}
-nav.toc details summary{cursor:pointer;font-size:12px;color:var(--mute);padding:2px 8px}
-nav.toc ol ol{margin:2px 0 6px 11px;border-left:1px solid var(--line2)}
-nav.toc ol ol a{font-size:12.5px;line-height:1.6;color:var(--mute);padding:4px 8px 4px 10px}
+nav.toc>ol>li{margin:0 0 2px}
+nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:7px 10px 7px 12px;
+  border-left:3px solid transparent;border-radius:0 4px 4px 0;transition:background .12s}
+nav.toc a:hover{background:#eceef2;text-decoration:none}
+nav.toc a.active{background:var(--acc-soft);border-left-color:var(--acc);color:var(--acc-hover)}
+nav.toc .ct{font-weight:600;font-size:14px;line-height:1.55;word-break:auto-phrase}
+nav.toc .tb{display:flex;gap:8px;align-items:center;margin-top:2px;font-size:12px;color:var(--mute)}
+nav.toc details{margin:2px 0 6px}
+nav.toc details summary{cursor:pointer;list-style:none;font-size:12px;color:var(--mute);padding:3px 0 3px 15px}
+nav.toc details summary::-webkit-details-marker{display:none}
+nav.toc details summary::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg) translateY(-1px);transition:transform .15s}
+nav.toc details[open] summary::before{transform:rotate(45deg) translate(-1px,-1px)}
+nav.toc ol ol{margin:2px 0 4px 15px;border-left:1px solid var(--line)}
+nav.toc ol ol a{font-size:13px;font-weight:400;color:var(--mute);padding:4px 8px 4px 14px;border-left:0;border-radius:4px}
 nav.toc ol ol a:hover{color:var(--ink)}
 
-/* 本文 */
-main{padding:28px clamp(16px,4vw,56px) 96px;min-width:0;width:100%;max-width:1000px}
-main p,main li{max-width:48em}
-.hero{background:var(--hero);color:#fff;border-radius:6px;padding:clamp(24px,4vw,44px) clamp(20px,4vw,40px)}
-.hero h1{margin:0 0 14px;font-size:clamp(25px,3.6vw,38px);line-height:1.4;letter-spacing:.01em;font-feature-settings:"palt";text-wrap:balance}
-.hero p{max-width:none}
-.hero .sub{margin:0;font-size:15.5px;color:#e4dffb}
-.hero .src{margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font-size:12.5px;color:#c6bfe8}
-.hero a{color:#fff}
+/* ---------- ヒーロー（Learn 風: 白地＋下罫線） ---------- */
+.hero{background:none;color:var(--ink);padding:0 0 28px;margin:0 0 28px;border-bottom:1px solid var(--line);border-radius:0}
+.hero::before{content:"Microsoft 認定試験対策";display:block;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--acc);margin-bottom:10px}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,3.2vw,40px);font-weight:600;line-height:1.3;letter-spacing:.01em}
+.hero .sub{margin:0;font-size:17px;color:var(--ink-2);line-height:1.6}
+.hero .src{margin:14px 0 0;font-size:12.5px;color:var(--mute);line-height:1.7}
+.hero a{color:var(--acc)}
 
-/* 章一覧: 下線の長さは出題配点（濃色=下限、淡色=上限、全幅=40%） */
-.overview{margin:14px 0 36px}
-.overview a{--lo:0;--hi:0;display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:13px 8px 15px;color:inherit;text-decoration:none;
-background:linear-gradient(to right,var(--acc) calc(var(--lo)*2.5%),var(--line2) 0 calc(var(--hi)*2.5%),var(--line) 0) bottom/100% 3px no-repeat}
-.overview a[href="#ch-1"]{--lo:25;--hi:30}
-.overview a[href="#ch-2"]{--lo:15;--hi:20}
-.overview a[href="#ch-3"],.overview a[href="#ch-4"],.overview a[href="#ch-5"],.overview a[href="#ch-6"]{--lo:10;--hi:15}
-.overview a:hover{background-color:var(--soft)}
-.overview a:hover .ot{color:var(--acc)}
-.overview .on{font-size:12.5px;color:var(--mute)}
-.overview .ot{font-weight:700;font-size:15px;line-height:1.55}
-.overview .tb{display:grid;grid-template-columns:4.8em 7.8em;gap:8px;justify-items:start;font-variant-numeric:tabular-nums}
-.overview .b-weight{justify-self:stretch;text-align:center}
+/* ---------- 章の一覧（目次リスト風） ---------- */
+.overview{display:grid;grid-template-columns:1fr;gap:0;margin:0 0 48px}
+.overview a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:8px;
+  padding:12px 8px;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);text-decoration:none}
+.overview a:hover{background:var(--subtle);text-decoration:none}
+.overview .on{font-size:17px;font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+.overview .ot{font-weight:600;font-size:15.5px;line-height:1.5}
+.overview .tb{display:flex;gap:10px;align-items:center}
 
-/* 見出し */
-section.chapter{margin-top:72px}
-h2{font-size:clamp(22px,2.8vw,29px);line-height:1.45;margin:0 0 12px;padding-top:22px;border-top:4px solid var(--ink);font-feature-settings:"palt";text-wrap:balance}
-h3{font-size:20px;line-height:1.55;margin:52px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line2)}
-h4{font-size:16.5px;line-height:1.6;margin:32px 0 8px;color:var(--acc)}
-.badges{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
-.b-weight,.b-label{display:inline-block;font-size:12px;font-weight:700;line-height:1.9;border-radius:4px;padding:0 9px;white-space:nowrap}
-.b-weight{background:var(--acc);color:var(--bg)}
-.b-label{background:var(--acc-soft);color:var(--ink)}
-.new{display:inline-block;font-size:11px;font-weight:700;line-height:1.7;background:#ffd869;color:#3d2c00;border-radius:3px;padding:0 6px;margin:0 3px;vertical-align:2px;white-space:nowrap}
+/* ---------- バッジ（控えめなアウトライン） ---------- */
+.b-weight,.b-label{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:0 7px;white-space:nowrap;line-height:1.7}
+.b-weight{background:var(--acc-soft);color:var(--acc-hover)}
+.b-label{background:transparent;color:var(--mute);border:1px solid var(--line)}
+nav.toc .b-weight{background:none;color:var(--mute);padding:0;font-weight:500;font-variant-numeric:tabular-nums}
+nav.toc .b-label{border:0;padding:0;color:var(--faint);font-weight:400}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 20px}
+.new{display:inline-block;font-size:11px;font-weight:600;background:var(--warn-bg);color:#6b5300;border:1px solid #f2d675;border-radius:4px;padding:0 5px;margin:0 3px;vertical-align:2px}
 
-main ul,main ol{padding-left:1.4em}
-li{margin:4px 0}
-li::marker{color:var(--mute)}
-nav.toc li{margin:0}
-li.cb{list-style:none;margin-left:-1.4em}
-li.cb label{display:block;position:relative;padding:3px 6px 3px 36px;border-radius:6px;cursor:pointer}
-li.cb label:hover{background:var(--soft)}
-li.cb input{position:absolute;left:8px;top:9px;width:17px;height:17px;margin:0;accent-color:var(--acc)}
+/* ---------- 章・見出し ---------- */
+section.chapter{background:none;border:0;border-radius:0;padding:0;margin:0 0 64px}
+section.chapter+section.chapter{padding-top:40px;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,2.4vw,30px);font-weight:600;line-height:1.4;border:0;padding:0;margin:0 0 8px}
+h3{font-size:22px;font-weight:600;line-height:1.45;margin:44px 0 12px;padding:0;border:0}
+h4{font-size:18px;font-weight:600;line-height:1.5;margin:32px 0 10px;color:var(--ink)}
+p{margin:0 0 14px}
+main li{margin:3px 0}
+main ul,main ol{padding-left:1.5em}
+main li::marker{color:var(--mute)}
 
-/* 表 */
-.tbl{overflow-x:auto;margin:18px 0 24px;border-top:2px solid var(--line2);border-bottom:1px solid var(--line2)}
-table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7}
-th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+/* ---------- 表 ---------- */
+.tbl{overflow-x:auto;margin:16px 0 20px;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.7}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+th{background:var(--subtle);color:var(--ink);font-weight:600;position:sticky;top:0;white-space:nowrap;border-bottom:1px solid var(--line)}
 tbody tr:last-child td{border-bottom:0}
-th:first-child{white-space:nowrap}
-th{background:var(--soft);font-size:13px;border-bottom-color:var(--line2)}
-tbody tr:hover td{background:var(--soft)}
-td:first-child{font-weight:500}
+tbody tr:hover td{background:#fafbfc}
 
-/* コード */
-code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px;font:0.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
-pre.code{position:relative;background:var(--code-bg);color:var(--code-ink);border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin:16px 0 22px;overflow-x:auto;font-size:13px;line-height:1.7}
-pre.code code{background:none;border:0;padding:0;font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:normal}
-pre.code[data-lang]:not([data-lang=""]){padding-top:30px}
-pre.code[data-lang]:not([data-lang=""])::before{content:attr(data-lang);position:absolute;top:5px;right:12px;font-size:11px;color:#9c97b8}
+/* ---------- コード ---------- */
+code{background:var(--subtle);color:#242424;border:1px solid var(--line-2);border-radius:4px;padding:0 5px;
+  font:.875em/1.6 var(--mono);word-break:break-word}
+pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:6px;padding:16px 18px;overflow-x:auto;
+  font-size:13.5px;line-height:1.65;position:relative;margin:16px 0}
+pre.code code{background:none!important;color:inherit!important;border:0;padding:0;word-break:normal;font-size:inherit}
+pre.code[data-lang]:not([data-lang=""])::before{content:attr(data-lang);position:absolute;top:6px;right:12px;font-size:11px;color:#9aa3b2}
 
-/* 図（SVG は明色固定のため背景も明色にする） */
-figure{margin:22px 0 10px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:6px}
+/* ---------- 図 ---------- */
+figure{margin:20px 0 12px;padding:20px;background:#fbfcfd;border:1px solid var(--line-2);border-radius:6px}
 svg.fig{width:100%;height:auto;display:block}
-main p.figcap{font-size:13.5px;line-height:1.8;color:var(--mute);margin:0 0 28px;padding:0 2px}
+p.figcap{background:none;border-left:3px solid var(--acc);border-radius:0;padding:2px 0 2px 14px;font-size:14.5px;color:var(--ink-2);margin:0 0 20px}
 
-/* 注意書き */
-.callout{--c:var(--note);--cbg:var(--note-bg);background:var(--cbg);border-left:3px solid var(--c);border-radius:0 6px 6px 0;padding:14px 18px;margin:20px 0}
-.callout.trap{--c:var(--trap);--cbg:var(--trap-bg)}
-.callout.tip{--c:var(--tip);--cbg:var(--tip-bg)}
-.callout.warn{--c:var(--warn);--cbg:var(--warn-bg)}
-.callout .ct{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-weight:700;line-height:1.6;margin-bottom:6px}
-.callout .ck{font-size:12px;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:0 7px;white-space:nowrap}
-.callout p{margin:6px 0 0;font-size:15px}
-.callout ul{margin:6px 0 0;font-size:15px}
-.callout code{background:var(--bg)}
+/* ---------- コールアウト（Learn のノート風） ---------- */
+.callout{border-radius:4px;padding:12px 16px 12px 18px;margin:18px 0;border:1px solid transparent;border-left-width:4px}
+.callout .ct{font-weight:600;margin-bottom:4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;color:var(--ink)}
+.callout .ck{font-size:inherit;font-weight:700;color:inherit;background:none;border-radius:0;padding:0}
+.callout .ck::after{content:"："}
+.callout p{margin:4px 0}.callout ul,.callout ol{margin:4px 0;padding-left:1.3em}
+.callout.trap{background:var(--trap-bg);border-left-color:var(--trap)}
+.callout.trap .ck{color:var(--trap)}
+.callout.tip{background:var(--tip-bg);border-left-color:var(--tip)}
+.callout.tip .ck{color:var(--tip)}
+.callout.warn{background:var(--warn-bg);border-left-color:#c9a200}
+.callout.warn .ck{color:#6b5300}
+.callout.note,.callout.check{background:var(--note-bg);border-left-color:var(--note)}
+.callout.note .ck,.callout.check .ck{color:var(--note)}
 
-footer{color:var(--mute);font-size:12.5px;margin-top:72px;padding-top:18px;border-top:1px solid var(--line)}
+/* ---------- チェックリスト ---------- */
+li.cb{list-style:none;margin-left:-1.4em}
+li.cb input{accent-color:var(--acc);transform:scale(1.1);margin-right:8px}
+
+/* ---------- モバイルのトップバー・上へ ---------- */
 .topbar{display:none}
-.totop{position:fixed;right:16px;bottom:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:5px 12px;text-decoration:none;font-size:13px;box-shadow:0 2px 10px rgba(20,10,60,.14)}
+.totop{position:fixed;right:20px;bottom:20px;background:#fff;color:var(--ink-2);border:1px solid var(--line);
+  border-radius:4px;padding:6px 12px;text-decoration:none;font-size:12.5px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.totop:hover{background:var(--subtle);text-decoration:none}
+footer{color:var(--mute);font-size:12.5px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
 
-@media screen and (max-width:900px){
- html{scroll-padding-top:68px}
- .layout{display:block}
- .topbar{display:flex;position:sticky;top:0;z-index:20;height:52px;background:var(--bg);border-bottom:1px solid var(--line);padding:0 16px;align-items:center;justify-content:space-between}
- .topbar b{font-size:14.5px}
- .topbar button{font:inherit;font-size:14px;min-height:36px;border:1px solid var(--line2);background:var(--soft);color:var(--ink);border-radius:6px;padding:0 16px}
- nav.toc{display:none;position:fixed;inset:52px 0 0;height:auto;z-index:19;border:0}
- nav.toc a{padding-block:9px}
- nav.toc details summary{padding-block:8px}
- body.nav-open{overflow:hidden}
- body.nav-open nav.toc{display:block}
- body.nav-open .totop{display:none}
- main{padding:16px 16px 88px}
- .overview a{grid-template-columns:minmax(0,1fr);padding-inline:2px}
- .overview .tb{margin-top:2px}
- section.chapter{margin-top:56px}
- h3{font-size:18.5px;margin-top:42px}
- figure{padding:4px;margin-inline:-8px}
- pre.code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;padding-inline:14px}
- pre.code code{overflow-wrap:anywhere}
- table{font-size:13.5px}
- th,td{padding:8px}
- /* 3列以上の表は行ごとの縦積みにする（data-th は末尾の script が付与） */
- table.stack,table.stack tbody,table.stack tr,table.stack td{display:block}
- table.stack thead{display:none}
- table.stack tr{padding:12px 2px;border-bottom:1px solid var(--line2)}
- table.stack tr:last-child{border-bottom:0}
- table.stack td{border:0;padding:2px 0}
- table.stack td:first-child{font-size:15px;font-weight:700;margin-bottom:4px}
- table.stack td+td[data-th]:not(:empty)::before{content:attr(data-th);display:block;font-size:11.5px;font-weight:700;line-height:1.6;color:var(--mute);margin-top:4px}
- table.stack tbody tr:hover td{background:none}
+/* ---------- モバイル ---------- */
+@media (max-width:900px){
+  html{scroll-padding-top:60px}
+  .layout{display:block}
+  .topbar{display:flex;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 16px;align-items:center;justify-content:space-between}
+  .topbar b{font-size:15px;font-weight:600}
+  .topbar button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;padding:4px 14px}
+  nav.toc{display:none;position:fixed;inset:49px 0 0 0;height:auto;z-index:19;border-right:0;padding:20px 16px}
+  body.nav-open nav.toc{display:block}
+  main{padding:24px 18px 80px}
+  .hero{padding-bottom:20px;margin-bottom:20px}
+  .hero .sub{font-size:15.5px}
+  .overview a{grid-template-columns:56px minmax(0,1fr);row-gap:4px}
+  .overview .tb{grid-column:2}
+  table{font-size:13.5px}
+  th,td{padding:8px 10px}
+  figure{padding:10px}
 }
+@media print{nav.toc,.topbar,.totop{display:none}.layout{display:block}section.chapter{break-inside:auto}}
 
-@media print{
- :root{color-scheme:light}
- @page{margin:14mm}
- body{font-size:10.5pt;line-height:1.7}
- nav.toc,.topbar,.totop{display:none}
- .layout{display:block}
- main{max-width:none;padding:0}
- main p,main li{max-width:none}
- .hero,.b-weight,.b-label,.new,.callout,th,pre.code,.overview a{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .overview a{padding-block:6px 8px}
- section.chapter{margin-top:0;break-before:page}
- h2,h3,h4,.callout .ct{break-after:avoid}
- tr,figure,.callout,li.cb{break-inside:avoid}
- .tbl{overflow:visible}
- table{font-size:9pt}
- th,td{padding:5px 7px}
- pre.code{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f4f8;color:#1d1b26}
- figure{max-width:170mm}
-}
+/* template.js がデスクトップで details を開くので、開閉ラベルは隠す */
+@media (min-width:901px){nav.toc details>summary{display:none}}
+
+/* 段落末の孤立行（1〜2 文字だけの最終行）を減らす */
+main p,main li{text-wrap:pretty}
 </style></head>
 <body><div class="topbar"><b>GH-300 直前対策</b><button id="navbtn" type="button">目次</button></div>
 <div class="layout"><nav class="toc" aria-label="目次"><h2>目次（章・配点）</h2><ol><li><a href="#ch-0"><div class="ct">第0章 試験概要と直前の進め方</div><div class="tb"><span class="b-weight">概要</span><span class="b-label">最初に読む</span></div></a><details><summary>節を表示</summary><ol><li><a href="#s-1">0.1 試験の基本情報</a></li><li><a href="#s-2">0.2 出題ドメインと配点（本ガイドの章順）</a></li><li><a href="#s-3">0.3 日常ユーザーが落としやすいポイント（最重要 12）</a></li><li><a href="#s-4">0.4 直前チェックの順番（目安 3〜4 時間）</a></li><li><a href="#s-5">0.5 本番に向けた学習のコツ（共有向け）</a></li></ol></details></li><li><a href="#ch-1"><div class="ct">第1章 GitHub Copilot の機能を使用する</div><div class="tb"><span class="b-weight">25–30%</span><span class="b-label">最重要</span></div></a><details><summary>節を表示</summary><ol><li><a href="#s-6">1.0 重要度・配点</a></li><li><a href="#s-7">1.1 プラン比較（Free / Student / Pro / Pro+ / Max / Business / Enterprise）</a></li><li><a href="#s-8">1.2 IDE で Copilot を使用する</a></li><li><a href="#s-9">1.3 GitHub Copilot のコマンドライン（2系統）</a></li><li><a href="#s-12">1.4 機能と能力（エージェント・レビュー・Spaces・Spark・指示ファイル）</a></li><li><a href="#s-18">1.5 組織全体の設定とポリシー</a></li><li><a href="#s-21">1.6 ひっかけ注意（第1章まとめ）</a></li></ol></details></li><li><a href="#ch-2"><div class="ct">第2章 GitHub Copilot を責任を持って使用する</div><div class="tb"><span class="b-weight">15–20%</span><span class="b-label">重要</span></div></a><details><summary>節を表示</summary><ol><li><a href="#s-22">2.0 重要度・配点</a></li><li><a href="#s-23">2.1 頻出ポイント</a></li><li><a href="#s-24">2.2 比較表: リスクと軽減策</a></li><li><a href="#s-25">2.3 ひっかけ注意</a></li></ol></details></li><li><a href="#ch-3"><div class="ct">第3章 プライバシー・コンテンツ除外・セーフガードを構成する</div><div class="tb"><span class="b-weight">10–15%</span><span class="b-label">ひっかけ最多</span></div></a><details><summary>節を表示</summary><ol><li><a href="#s-26">3.0 重要度・配点</a></li><li><a href="#s-27">3.1 コンテンツ除外（Content exclusion）</a></li><li><a href="#s-28">3.2 公開コード一致フィルターとコード参照</a></li><li><a href="#s-29">3.3 出力の所有権と著作権補償（IP indemnity）</a></li><li><a href="#s-30">3.4 エディター設定とトラブルシューティング</a></li><li><a href="#s-31">3.5 ひっかけ注意</a></li></ol></details></li><li><a href="#ch-4"><div class="ct">第4章 GitHub Copilot のデータとアーキテクチャを理解する</div><div class="tb"><span class="b-weight">10–15%</span><span class="b-label">重要</span></div></a><details><summary>節を表示</summary><ol><li><a href="#s-32">4.0 重要度・配点</a></li><li><a href="#s-33">4.1 提案のライフサイクル（データフロー）</a></li><li><a href="#s-34">4.2 データの保持・学習利用（比較表）</a></li><li><a href="#s-35">4.3 LLM と Copilot の制限</a></li><li><a href="#s-36">4.4 ひっかけ注意</a></li></ol></details></li><li><a href="#ch-5"><div class="ct">第5章 プロンプトエンジニアリングとコンテキスト作成を適用する</div><div class="tb"><span class="b-weight">10–15%</span><span class="b-label">重要</span></div></a><details><summary>節を表示</summary><ol><li><a href="#s-37">5.0 重要度・配点</a></li><li><a href="#s-38">5.1 頻出ポイント</a></li><li><a href="#s-39">5.2 比較表</a></li><li><a href="#s-40">5.3 ひっかけ注意</a></li></ol></details></li><li><a href="#ch-6"><div class="ct">第6章 GitHub Copilot で開発者の生産性を向上させる</div><div class="tb"><span class="b-weight">10–15%</span><span class="b-label">重要</span></div></a><details><summary>節を表示</summary><ol><li><a href="#s-41">6.0 重要度・配点</a></li><li><a href="#s-42">6.1 頻出ポイント</a></li><li><a href="#s-43">6.2 比較表: 目的別の使い分け</a></li><li><a href="#s-44">6.3 ひっかけ注意</a></li></ol></details></li><li><a href="#ch-7"><div class="ct">第7章 直前チェックリスト</div><div class="tb"><span class="b-weight">総復習</span><span class="b-label">前日〜当日</span></div></a><details><summary>節を表示</summary><ol><li><a href="#s-45">7.1 試験直前の総復習</a></li><li><a href="#s-46">7.2 高頻出ひっかけ一覧（一行で判定）</a></li><li><a href="#s-47">7.3 当日の心構え</a></li><li><a href="#s-48">7.4 公式出典（参照日 2026-12-03）</a></li></ol></details></li></ol></nav><main><header class="hero"><h1>GH-300（GitHub Copilot）直前対策ガイド</h1><p class="sub">Copilot を日常的に使っている開発者向け・公式 Study Guide（2026年8月7日版）準拠</p><p class="src">一次情報: Microsoft Learn「Study guide for Exam GH-300: GitHub Copilot」Skills measured as of August 7, 2026（ページ更新 2026-12-01 JST 確認）／参照日 2026-12-03</p></header><div class="overview"><a href="#ch-0"><div class="on">第0章</div><div class="ot">試験概要と直前の進め方</div><div class="tb"><span class="b-weight">概要</span><span class="b-label">最初に読む</span></div></a><a href="#ch-1"><div class="on">第1章</div><div class="ot">GitHub Copilot の機能を使用する</div><div class="tb"><span class="b-weight">25–30%</span><span class="b-label">最重要</span></div></a><a href="#ch-2"><div class="on">第2章</div><div class="ot">GitHub Copilot を責任を持って使用する</div><div class="tb"><span class="b-weight">15–20%</span><span class="b-label">重要</span></div></a><a href="#ch-3"><div class="on">第3章</div><div class="ot">プライバシー・コンテンツ除外・セーフガードを構成する</div><div class="tb"><span class="b-weight">10–15%</span><span class="b-label">ひっかけ最多</span></div></a><a href="#ch-4"><div class="on">第4章</div><div class="ot">GitHub Copilot のデータとアーキテクチャを理解する</div><div class="tb"><span class="b-weight">10–15%</span><span class="b-label">重要</span></div></a><a href="#ch-5"><div class="on">第5章</div><div class="ot">プロンプトエンジニアリングとコンテキスト作成を適用する</div><div class="tb"><span class="b-weight">10–15%</span><span class="b-label">重要</span></div></a><a href="#ch-6"><div class="on">第6章</div><div class="ot">GitHub Copilot で開発者の生産性を向上させる</div><div class="tb"><span class="b-weight">10–15%</span><span class="b-label">重要</span></div></a><a href="#ch-7"><div class="on">第7章</div><div class="ot">直前チェックリスト</div><div class="tb"><span class="b-weight">総復習</span><span class="b-label">前日〜当日</span></div></a></div><p>このガイドは <strong>Markdown が正本</strong> です。閲覧用 HTML（<code>gh-300-study-guide.html</code>）は <code>scripts/build_html.py</code> でこのファイルから生成します。HTML を直接編集しないでください。</p><ul><li>想定読者: GitHub Copilot を日常的に使っており、<strong>直前の短時間で合格ラインに届かせたい</strong> 開発者</li><li>方針: 日常操作の説明は最小限。<strong>公式仕様・ひっかけ・プラン差・データ保持/学習利用・コンテンツ除外・組織ポリシー/監査ログ・著作権補償・責任ある AI・プロンプト設計・テスト/セキュリティ</strong> に絞る</li><li>表記: <span class="new">2026更新</span> は 2026 年に仕様が変わった項目（試験問題が旧仕様のまま出る可能性があるため、新旧両方を押さえる）。「要確認」は一次情報で確定できなかった項目</li><li>模擬試験の問題・解答はこのガイドには含めません（模擬試験は別の HTML で提供する方針）</li></ul><section class="chapter" id="ch-0"><h2>第0章 試験概要と直前の進め方</h2><div class="badges"><span class="b-weight">概要</span><span class="b-label">最初に読む</span></div><h3 id="s-1">0.1 試験の基本情報</h3><div class="tbl"><table><thead><tr><th>項目</th><th>内容</th><th>出典・備考</th></tr></thead><tbody><tr><td>試験コード / 名称</td><td>GH-300: GitHub Copilot</td><td>Microsoft Learn 認定ページ</td></tr><tr><td>レベル</td><td>Intermediate（中級）</td><td>同上</td></tr><tr><td>試験時間</td><td>100 分（監督付き、インタラクティブ問題あり）</td><td>同上</td></tr><tr><td>合格点</td><td>700 点以上（1,000 点満点のスケールスコア）</td><td>Study Guide</td></tr><tr><td>問題数</td><td><strong>非公開（要確認）</strong>。受験者報告では 48〜65 問程度</td><td>コミュニティ報告のため参考値</td></tr><tr><td>出題形式</td><td>単一選択・<strong>複数選択（受験者報告では約 1/3）</strong>・ドラッグ&amp;ドロップ等</td><td>参考値</td></tr><tr><td>言語</td><td>英語・スペイン語・ポルトガル語（ブラジル）・韓国語・<strong>日本語</strong></td><td>認定ページ</td></tr><tr><td>ローカライズ版の更新</td><td>英語版更新の <strong>約 8 週間後</strong>。遅れる場合あり</td><td>Study Guide</td></tr><tr><td>有効期間</td><td>GitHub 認定は 2 年（Microsoft の更新プロセスへ移行中）</td><td>認定ページ</td></tr><tr><td>再受験</td><td>初回不合格から 24 時間後に再受験可（以降は間隔が変動）</td><td>認定ページ</td></tr><tr><td>受験料</td><td>国・地域により異なる（<strong>要確認</strong>: 申込画面で確認）</td><td>認定ページ</td></tr><tr><td>試験中の Microsoft Learn 参照</td><td>GitHub 試験では不可（受験者報告）</td><td>参考値</td></tr><tr><td>出題対象</td><td>主に GA 機能。広く使われていればプレビュー機能も出題され得る</td><td>Study Guide</td></tr></tbody></table></div><aside class="callout note"><div class="ct"><span class="ck">メモ</span>採用した一次情報の版</div><p>Microsoft Learn の GH-300 Study Guide「<strong>Skills measured as of August 7, 2026</strong>」を採用（ページの updated_at は 2026-11-30 22:40 UTC ＝ 2026-12-01 07:40 JST、参照日 2026-12-02）。変更ログでは 8/7 版で「IDE で Copilot を使用する」「Copilot の機能を使用する」「セーフガードの適用とトラブルシューティング」が <strong>Minor（軽微）</strong> 変更。</p></aside><h3 id="s-2">0.2 出題ドメインと配点（本ガイドの章順）</h3><figure><svg class="fig" viewBox="0 0 760 345" role="img" aria-label="出題ドメインと配点の棒グラフ" xmlns="http://www.w3.org/2000/svg" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans CJK JP','Noto Sans JP','Yu Gothic',Meiryo,sans-serif"><defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs><text x="380" y="28" font-size="17" font-weight="bold" fill="#1f2937" text-anchor="middle">出題ドメインと配点（Skills measured as of August 7, 2026）</text><text x="218" y="73" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="end">1 機能の使用</text><rect x="230" y="52" width="375" height="30" rx="6" fill="#2563eb"/><rect x="605" y="52" width="75" height="30" rx="6" fill="#2563eb" opacity="0.35"/><text x="690" y="73" font-size="15" font-weight="bold" fill="#2563eb" text-anchor="start">25–30%</text><text x="218" y="117" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="end">2 責任ある AI</text><rect x="230" y="96" width="225" height="30" rx="6" fill="#7c3aed"/><rect x="455" y="96" width="75" height="30" rx="6" fill="#7c3aed" opacity="0.35"/><text x="540" y="117" font-size="15" font-weight="bold" fill="#7c3aed" text-anchor="start">15–20%</text><text x="218" y="161" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="end">3 プライバシー・除外</text><rect x="230" y="140" width="150" height="30" rx="6" fill="#dc2626"/><rect x="380" y="140" width="75" height="30" rx="6" fill="#dc2626" opacity="0.35"/><text x="465" y="161" font-size="15" font-weight="bold" fill="#dc2626" text-anchor="start">10–15%</text><text x="218" y="205" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="end">4 データ・アーキテクチャ</text><rect x="230" y="184" width="150" height="30" rx="6" fill="#0891b2"/><rect x="380" y="184" width="75" height="30" rx="6" fill="#0891b2" opacity="0.35"/><text x="465" y="205" font-size="15" font-weight="bold" fill="#0891b2" text-anchor="start">10–15%</text><text x="218" y="249" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="end">5 プロンプト</text><rect x="230" y="228" width="150" height="30" rx="6" fill="#059669"/><rect x="380" y="228" width="75" height="30" rx="6" fill="#059669" opacity="0.35"/><text x="465" y="249" font-size="15" font-weight="bold" fill="#059669" text-anchor="start">10–15%</text><text x="218" y="293" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="end">6 生産性</text><rect x="230" y="272" width="150" height="30" rx="6" fill="#d97706"/><rect x="380" y="272" width="75" height="30" rx="6" fill="#d97706" opacity="0.35"/><text x="465" y="293" font-size="15" font-weight="bold" fill="#d97706" text-anchor="start">10–15%</text><text x="380" y="330" font-size="13" font-weight="normal" fill="#64748b" text-anchor="middle">濃い部分＝最小配点、薄い部分＝最大配点までの幅</text></svg></figure><p class="figcap">図解の要点: 配点の大きい順に章を並べています。25〜30% の「機能の使用」だけで全体の約 3 割。残り 5 ドメインはほぼ均等なので、<strong>ひっかけの密度が高い順</strong>（プライバシー → データ → プロンプト → 生産性）に並べています。</p><div class="tbl"><table><thead><tr><th>章</th><th>公式ドメイン（英語）</th><th>日本語</th><th>配点</th><th>換算（50〜65 問想定）</th><th>重要度</th></tr></thead><tbody><tr><td>1</td><td>Use GitHub Copilot features</td><td>Copilot の機能を使用する</td><td>25–30%</td><td>約 13〜20 問</td><td>★★★ 最重要</td></tr><tr><td>2</td><td>Use GitHub Copilot responsibly</td><td>Copilot を責任を持って使用する</td><td>15–20%</td><td>約 8〜13 問</td><td>★★★</td></tr><tr><td>3</td><td>Configure privacy, content exclusions, and safeguards</td><td>プライバシー・コンテンツ除外・セーフガードを構成する</td><td>10–15%</td><td>約 5〜10 問</td><td>★★★（ひっかけ最多）</td></tr><tr><td>4</td><td>Understand GitHub Copilot data and architecture</td><td>Copilot のデータとアーキテクチャを理解する</td><td>10–15%</td><td>約 5〜10 問</td><td>★★</td></tr><tr><td>5</td><td>Apply prompt engineering and context crafting</td><td>プロンプトエンジニアリングとコンテキスト作成を適用する</td><td>10–15%</td><td>約 5〜10 問</td><td>★★</td></tr><tr><td>6</td><td>Improve developer productivity with GitHub Copilot</td><td>Copilot で開発者の生産性を向上させる</td><td>10–15%</td><td>約 5〜10 問</td><td>★★</td></tr></tbody></table></div><aside class="callout warn"><div class="ct"><span class="ck">要確認</span>公式ページの「GitHub Copilot features (25–30%)」重複について（要確認）</div><p>Skills at a glance と認定ページの評価項目一覧には「Use GitHub Copilot features (25–30%)」とは別に「<strong>GitHub Copilot features (25–30%)</strong>」が並んでいますが、本文に対応する小項目はありません。7 ドメインとすると最小配点の合計が 105% となり 100% を超えるため、<strong>掲載上の重複と判断し 6 ドメインとして扱います</strong>。</p></aside><h3 id="s-3">0.3 日常ユーザーが落としやすいポイント（最重要 12）</h3><p>日常使いで身につくのは「操作」です。試験が問うのは「<strong>誰が・どのプランで・どこまで・何が保存されるか</strong>」です。</p><div class="tbl"><table><thead><tr><th>#</th><th>落とし穴</th><th>正しい理解（試験向け）</th><th>章</th></tr></thead><tbody><tr><td>1</td><td>コンテンツ除外は個人でも設定できる</td><td><strong>Business / Enterprise のみ</strong>。設定できるのはリポジトリ管理者・Org オーナー・Enterprise オーナー</td><td>3</td></tr><tr><td>2</td><td>コンテンツ除外はセキュリティ境界</td><td><strong>境界ではない</strong>。IDE が渡す型情報などの間接利用・シンボリックリンク・リモート FS・サードパーティ MCP は対象外になり得る</td><td>3</td></tr><tr><td>3</td><td>除外設定は即時反映</td><td>IDE では <strong>最大 30 分</strong>。待てない場合は手動リロード</td><td>3</td></tr><tr><td>4</td><td>IDE のチャット内容は 28 日保存</td><td>Business/Enterprise の既定では <strong>IDE のチャットと補完は保持しない</strong>。GitHub.com・Mobile などその他は <strong>28 日</strong></td><td>4</td></tr><tr><td>5</td><td>個人プランのデータは学習に使われない</td><td><span class="new">2026更新</span> 2026-04-24 以降、Free/Pro/Pro+/Max は <strong>オプトアウトしない限り学習に使われ得る</strong>。Business/Enterprise は <strong>使われない</strong></td><td>4</td></tr><tr><td>6</td><td>著作権補償は全プラン</td><td><strong>Business / Enterprise のみ</strong>、対象は <strong>未改変の出力</strong>。<span class="new">2026更新</span> 2026-04-03 以降、重複検出フィルターの有効化は補償の必須条件ではない</td><td>3</td></tr><tr><td>7</td><td>公開コード一致フィルターは全文一致を見る</td><td>提案と周辺約 <strong>150 文字（平均 65 lexemes）</strong> を公開コードと照合。一致は提案の <strong>1% 未満</strong></td><td>3</td></tr><tr><td>8</td><td>複数 Org のポリシーは常に厳しい方</td><td>多くの機能は <strong>最も緩い（least restrictive）</strong>。公開コード一致・メトリクス API など機微なものだけ <strong>最も厳しい</strong></td><td>1</td></tr><tr><td>9</td><td>監査ログでプロンプトが見られる</td><td>監査ログは <strong>設定・ライセンス変更とエージェント活動</strong>。ローカルのプロンプトは <strong>含まれない</strong>。保持 <strong>180 日</strong></td><td>1</td></tr><tr><td>10</td><td>Copilot のレビュー承認で必須承認を満たせる</td><td>既定では <strong>必須承認にカウントされない</strong>（設定で有効化した場合のみ可）</td><td>1</td></tr><tr><td>11</td><td>プロンプトは長いほどよい</td><td>4S: <strong>Single / Specific / Short / Surround</strong></td><td>5</td></tr><tr><td>12</td><td><code>gh copilot suggest</code> は廃止済みだから出ない</td><td>拡張は <strong>2025-10-25 に廃止</strong>され、現行は単体の <strong><code>copilot</code></strong>。ただし試験では旧拡張（<code>suggest</code> / <code>explain</code> / <code>--target</code> / <code>ghcs</code>）が今も問われ得る。問題文のコマンドで系統を確定する</td><td>1</td></tr></tbody></table></div><h3 id="s-4">0.4 直前チェックの順番（目安 3〜4 時間）</h3><ol><li><strong>第3章</strong>（プライバシー・除外・補償）を表ごと暗記（40 分）</li><li><strong>第1章</strong> のプラン比較・ポリシー・監査ログ・REST API・CLI（60 分）</li><li><strong>第4章</strong> のデータフロー図と保持期間表（30 分）</li><li><strong>第2章</strong> の責任ある AI 6 原則とリスク/軽減策（20 分）</li><li><strong>第5章</strong> の 4S と zero/one/few-shot（20 分）</li><li><strong>第6章</strong> のテスト・セキュリティ（15 分）</li><li><strong>第7章</strong> のチェックリストで総復習、余裕があれば公式 Practice Assessment と試験サンドボックス（30 分）</li></ol><aside class="callout tip"><div class="ct"><span class="ck">ヒント</span>試験当日の時間配分</div><p>100 分で 50〜65 問なら 1 問あたり約 1.5〜2 分。受験者報告では時間には余裕があるとされます。休憩後は前の問題に戻れない仕様のため、<strong>休憩前に見直しを終える</strong> こと。</p></aside><h3 id="s-5">0.5 本番に向けた学習のコツ（共有向け）</h3><ul><li>本番の難易度は公式 Practice Assessment より <strong>はっきり高い</strong> という受験者報告が複数あります。見出しや箇条書きの暗記だけでは不足しがちです</li><li>出題形式では <strong>複数選択問題が約 1/3</strong> を占めるという報告があります。「いくつ選べ」を読み落とさず、各選択肢の前提（プラン・ロール・面・新旧 CLI）を一つずつ確認すること</li><li>試験ガイドの項目に加え、<strong>CLI の具体的な使い方</strong>（インストール、サブコマンド、フラグ、提案後のメニュー、エイリアス）や、LLM / GitHub 運用の一般的な実務判断（提案をすぐ実行しない、説明してから実行する、最小権限、人間が検証する）も問われます</li><li>共有用の練習問題（オリジナル、10 問 × 5 セット）は別ファイル <code>gh-300-mock-exam.html</code> を参照してください。このガイド本文には問題・解答を含めていません</li></ul></section><section class="chapter" id="ch-1"><h2>第1章 GitHub Copilot の機能を使用する</h2><div class="badges"><span class="b-weight">25–30%</span><span class="b-label">最重要</span></div><h3 id="s-6">1.0 重要度・配点</h3><ul><li>配点 <strong>25–30%</strong>（最大ドメイン）。小項目は「IDE」「CLI」「機能と能力」「組織全体の設定とポリシー」の 4 つ</li><li>日常ユーザーは IDE 操作では失点しにくい一方、<strong>CLI（旧 <code>gh copilot</code> 拡張と現行の単体 <code>copilot</code> の区別を含む）の具体的な使い方・組織ポリシー・監査ログ・REST API</strong> で失点しやすい</li></ul><figure><svg class="fig" viewBox="0 0 800 325" role="img" aria-label="Copilot の利用面と管理階層の構成図" xmlns="http://www.w3.org/2000/svg" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans CJK JP','Noto Sans JP','Yu Gothic',Meiryo,sans-serif"><defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs><text x="400" y="26" font-size="17" font-weight="bold" fill="#1f2937" text-anchor="middle">Copilot が動く 3 つの面と管理の流れ</text><rect x="20" y="50" width="170" height="52" rx="10" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="2"/><text x="105" y="82" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">Enterprise</text><line x1="105" y1="102" x2="105" y2="126" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah2)"/><rect x="20" y="128" width="170" height="52" rx="10" fill="#2563eb" stroke="#2563eb" stroke-width="2"/><text x="105" y="160" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">Organization</text><line x1="105" y1="180" x2="105" y2="204" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah2)"/><rect x="20" y="206" width="170" height="52" rx="10" fill="#60a5fa" stroke="#60a5fa" stroke-width="2"/><text x="105" y="238" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">Repository</text><text x="105" y="290" font-size="13" font-weight="normal" fill="#475569" text-anchor="middle">ポリシー・除外・席</text><text x="105" y="308" font-size="13" font-weight="normal" fill="#475569" text-anchor="middle">は上から下へ</text><rect x="260" y="50" width="330" height="66" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><text x="425" y="78" font-size="16" font-weight="bold" fill="#059669" text-anchor="middle">IDE</text><text x="425" y="100" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="middle">補完 / Chat / Edits / エージェント</text><line x1="192" y1="76" x2="256" y2="83" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah2)"/><rect x="260" y="138" width="330" height="66" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="425" y="166" font-size="16" font-weight="bold" fill="#d97706" text-anchor="middle">CLI</text><text x="425" y="188" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="middle">copilot（対話・-p・承認）</text><line x1="192" y1="154" x2="256" y2="171" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah2)"/><rect x="260" y="226" width="330" height="66" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="425" y="254" font-size="16" font-weight="bold" fill="#2563eb" text-anchor="middle">GitHub.com / Mobile</text><text x="425" y="276" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="middle">Chat / クラウドエージェント / レビュー / Spaces</text><line x1="192" y1="232" x2="256" y2="259" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah2)"/><rect x="640" y="110" width="140" height="110" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/><text x="710" y="145" font-size="16" font-weight="bold" fill="#7c3aed" text-anchor="middle">Copilot</text><text x="710" y="168" font-size="14" font-weight="bold" fill="#7c3aed" text-anchor="middle">サービス</text><text x="710" y="192" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">（プロキシ＋LLM）</text><line x1="592" y1="83" x2="636" y2="165" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah2)"/><line x1="592" y1="171" x2="636" y2="165" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah2)"/><line x1="592" y1="259" x2="636" y2="165" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah2)"/></svg></figure><p class="figcap">図解の要点: Copilot は「IDE」「CLI」「GitHub.com / Mobile（クラウド）」の 3 つの面で動き、管理では Enterprise → Organization → Repository の順にポリシーが下りてきます。コンテンツ除外とポリシーはすべての面にかかりますが、適用のされ方は面ごとに異なります。</p><h3 id="s-7">1.1 プラン比較（Free / Student / Pro / Pro+ / Max / Business / Enterprise）</h3><figure><svg class="fig" viewBox="0 0 800 398" role="img" aria-label="プランごとの機能・権限マトリクス" xmlns="http://www.w3.org/2000/svg" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans CJK JP','Noto Sans JP','Yu Gothic',Meiryo,sans-serif"><defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs><text x="400" y="26" font-size="17" font-weight="bold" fill="#1f2937" text-anchor="middle">プラン × 権限マトリクス（試験で問われる境目）</text><rect x="360" y="42" width="99" height="34" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2"/><text x="409.5" y="65" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Free</text><rect x="465" y="42" width="99" height="34" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2"/><text x="514.5" y="65" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Pro系</text><rect x="570" y="42" width="99" height="34" rx="6" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/><text x="619.5" y="65" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Business</text><rect x="675" y="42" width="99" height="34" rx="6" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/><text x="724.5" y="65" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Enterprise</text><rect x="10" y="84" width="764" height="36" fill="#f8fafc"/><text x="18" y="107" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start">インライン補完 / Chat / エージェント / MCP</text><circle cx="409.5" cy="102" r="11" fill="#16a34a"/><text x="409.5" y="107" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><circle cx="514.5" cy="102" r="11" fill="#16a34a"/><text x="514.5" y="107" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><circle cx="619.5" cy="102" r="11" fill="#16a34a"/><text x="619.5" y="107" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><circle cx="724.5" cy="102" r="11" fill="#16a34a"/><text x="724.5" y="107" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><rect x="10" y="124" width="764" height="36" fill="#ffffff"/><text x="18" y="147" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start">クラウドエージェント・PR サマリー</text><circle cx="409.5" cy="142" r="11" fill="#e2e8f0"/><text x="409.5" y="147" font-size="14" font-weight="bold" fill="#94a3b8" text-anchor="middle">×</text><circle cx="514.5" cy="142" r="11" fill="#16a34a"/><text x="514.5" y="147" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><circle cx="619.5" cy="142" r="11" fill="#16a34a"/><text x="619.5" y="147" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><circle cx="724.5" cy="142" r="11" fill="#16a34a"/><text x="724.5" y="147" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><rect x="10" y="164" width="764" height="36" fill="#f8fafc"/><text x="18" y="187" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start">公開コード一致のブロック</text><circle cx="409.5" cy="182" r="11" fill="#16a34a"/><text x="409.5" y="187" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><circle cx="514.5" cy="182" r="11" fill="#16a34a"/><text x="514.5" y="187" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><circle cx="619.5" cy="182" r="11" fill="#16a34a"/><text x="619.5" y="187" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><circle cx="724.5" cy="182" r="11" fill="#16a34a"/><text x="724.5" y="187" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><rect x="10" y="204" width="764" height="36" fill="#ffffff"/><text x="18" y="227" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start">コンテンツ除外</text><circle cx="409.5" cy="222" r="11" fill="#e2e8f0"/><text x="409.5" y="227" font-size="14" font-weight="bold" fill="#94a3b8" text-anchor="middle">×</text><circle cx="514.5" cy="222" r="11" fill="#e2e8f0"/><text x="514.5" y="227" font-size="14" font-weight="bold" fill="#94a3b8" text-anchor="middle">×</text><circle cx="619.5" cy="222" r="11" fill="#16a34a"/><text x="619.5" y="227" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><circle cx="724.5" cy="222" r="11" fill="#16a34a"/><text x="724.5" y="227" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><rect x="10" y="244" width="764" height="36" fill="#f8fafc"/><text x="18" y="267" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start">組織ポリシー管理・組織カスタム指示</text><circle cx="409.5" cy="262" r="11" fill="#e2e8f0"/><text x="409.5" y="267" font-size="14" font-weight="bold" fill="#94a3b8" text-anchor="middle">×</text><circle cx="514.5" cy="262" r="11" fill="#e2e8f0"/><text x="514.5" y="267" font-size="14" font-weight="bold" fill="#94a3b8" text-anchor="middle">×</text><circle cx="619.5" cy="262" r="11" fill="#16a34a"/><text x="619.5" y="267" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><circle cx="724.5" cy="262" r="11" fill="#16a34a"/><text x="724.5" y="267" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><rect x="10" y="284" width="764" height="36" fill="#ffffff"/><text x="18" y="307" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start">著作権補償（未改変の出力）</text><circle cx="409.5" cy="302" r="11" fill="#e2e8f0"/><text x="409.5" y="307" font-size="14" font-weight="bold" fill="#94a3b8" text-anchor="middle">×</text><circle cx="514.5" cy="302" r="11" fill="#e2e8f0"/><text x="514.5" y="307" font-size="14" font-weight="bold" fill="#94a3b8" text-anchor="middle">×</text><circle cx="619.5" cy="302" r="11" fill="#16a34a"/><text x="619.5" y="307" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><circle cx="724.5" cy="302" r="11" fill="#16a34a"/><text x="724.5" y="307" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><rect x="10" y="324" width="764" height="36" fill="#f8fafc"/><text x="18" y="347" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start">学習に使われない（既定）</text><circle cx="409.5" cy="342" r="11" fill="#e2e8f0"/><text x="409.5" y="347" font-size="14" font-weight="bold" fill="#94a3b8" text-anchor="middle">×</text><circle cx="514.5" cy="342" r="11" fill="#e2e8f0"/><text x="514.5" y="347" font-size="14" font-weight="bold" fill="#94a3b8" text-anchor="middle">×</text><circle cx="619.5" cy="342" r="11" fill="#16a34a"/><text x="619.5" y="347" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><circle cx="724.5" cy="342" r="11" fill="#16a34a"/><text x="724.5" y="347" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">✓</text><line x1="567" y1="40" x2="567" y2="368" stroke="#dc2626" stroke-width="3" stroke-dasharray="7 5"/><text x="567" y="386" font-size="14" font-weight="bold" fill="#dc2626" text-anchor="middle">← 個人プラン ｜ 組織プラン →</text></svg></figure><p class="figcap">図解の要点: 個人プランと組織プランの境目が試験の急所です。<strong>コンテンツ除外・組織ポリシー管理・組織カスタム指示</strong> は組織プラン（Business / Enterprise）だけ。著作権補償も組織プランだけです。</p><div class="tbl"><table><thead><tr><th>プラン</th><th>価格（2026-12 時点の公式 Docs）</th><th>対象・特徴</th></tr></thead><tbody><tr><td>Copilot Free</td><td>無料</td><td>組織から Copilot を付与されていない個人のみ。インライン補完は月 2,000 回まで。モデルは自動選択のみ</td></tr><tr><td>Copilot Student</td><td>無料</td><td>認証済み学生。サードパーティエージェントは対象外</td></tr><tr><td>Copilot Pro</td><td>月 10 USD</td><td>個人向け。教員・人気 OSS メンテナーは無料になる場合あり</td></tr><tr><td>Copilot Pro+</td><td>月 39 USD</td><td>Pro の全機能＋より多い利用枠、プレミアムモデル</td></tr><tr><td>Copilot Max <span class="new">2026更新</span></td><td>月 100 USD</td><td>Pro+ の全機能＋個人向け最大の利用枠</td></tr><tr><td>Copilot Business</td><td>1 席あたり月 19 USD</td><td>組織向け。一元管理とポリシー制御</td></tr><tr><td>Copilot Enterprise</td><td>1 席あたり月 39 USD</td><td><strong>GitHub Enterprise Cloud</strong> 向け。Business の全機能＋大きな利用枠と追加機能</td></tr></tbody></table></div><div class="tbl"><table><thead><tr><th>機能</th><th>Free</th><th>Pro / Pro+ / Max</th><th>Business</th><th>Enterprise</th></tr></thead><tbody><tr><td>インライン補完・Next edit suggestions</td><td>○（月 2,000 回）</td><td>○</td><td>○</td><td>○</td></tr><tr><td>Chat（IDE・GitHub.com・Mobile）</td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td>エージェントモード・MCP</td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td>Copilot in the cloud（クラウドエージェント）</td><td>×</td><td>○</td><td>○</td><td>○</td></tr><tr><td>Copilot コードレビュー</td><td>VS Code の「選択範囲のレビュー」のみ</td><td>○</td><td>○</td><td>○</td></tr><tr><td>リポジトリ・個人カスタム指示 / プロンプトファイル</td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td>公開コード一致のブロック</td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>組織カスタム指示</strong></td><td>×</td><td>×</td><td>○</td><td>○</td></tr><tr><td><strong>コンテンツ除外</strong></td><td>×</td><td>×</td><td>○</td><td>○</td></tr><tr><td><strong>組織全体のポリシー管理</strong></td><td>×</td><td>×</td><td>○</td><td>○</td></tr><tr><td>PR サマリー</td><td>×</td><td>○</td><td>○</td><td>○</td></tr><tr><td><strong>著作権補償（IP indemnity）</strong></td><td>×</td><td>×</td><td>○</td><td>○</td></tr><tr><td>Copilot CLI / Copilot アプリ</td><td>○</td><td>○</td><td>○</td><td>○</td></tr></tbody></table></div><aside class="callout trap"><div class="ct"><span class="ck">ひっかけ注意</span>課金モデルの新旧 <span class="new">2026更新</span></div><p>公式 Docs は 2026 年に「<strong>GitHub AI Credits</strong>」（使用量ベース）へ移行しています（例: Pro は基本 1,000＋フレックス 500、Business は 1 ユーザーあたり月 1,900 クレジットを組織プールに加算、超過は 1 クレジット 0.01 USD）。一方、受験者からは「試験は旧来の <strong>プレミアムリクエスト（PRU）</strong> モデルのままだった」との報告があります。<strong>「月ごとの利用枠があり、超過分は組織の予算・ポリシーで制御する」</strong> という仕組みで答えられるようにし、細かな数値は問題文の前提に合わせて判断します。</p></aside><aside class="callout trap"><div class="ct"><span class="ck">ひっかけ注意</span>Enterprise の前提</div><p>Copilot Enterprise は <strong>GitHub Enterprise Cloud</strong> が前提です。Copilot は <strong>GitHub Enterprise Server では現在利用できません</strong>。「GHES で Copilot Enterprise を使う」は誤りの選択肢になります。</p></aside><h3 id="s-8">1.2 IDE で Copilot を使用する</h3><p>頻出ポイント:</p><ul><li><strong>有効化</strong>: IDE に拡張機能（プラグイン）を入れて GitHub アカウントでサインイン。組織の席が割り当てられていないと有料機能は使えない</li><li><strong>トリガー方法の区別</strong>:<ul><li>インライン補完（ゴーストテキスト。Tab で確定、Esc で破棄）と Next edit suggestions（次に編集すべき場所の予測）</li><li>インラインチャット（エディター内で直接指示）とチャットビュー（会話形式）</li><li>エージェントモード（自律的に複数ステップを実行。ファイル編集・ターミナル実行・エラー修正の反復）</li><li>CLI（ターミナルから。1.3 節）</li></ul></li><li><strong>コメント駆動</strong>: 自然言語コメントを書いてから補完を受けるのが基本形</li><li><strong>コンテンツ除外（アプリの知識）</strong>: IDE では除外対象ファイルで補完が出ず、ステータスアイコンで除外中と分かる。詳細は第3章</li></ul><div class="tbl"><table><thead><tr><th>方法</th><th>向いている作業</th><th>典型的な問われ方</th></tr></thead><tbody><tr><td>インライン補完</td><td>書いている途中の続き・定型コード</td><td>「入力中に最小の手間で続きを得る」</td></tr><tr><td>インラインチャット</td><td>選択範囲だけのその場修正</td><td>「この関数だけを書き換える」</td></tr><tr><td>チャットビュー</td><td>質問・説明・設計相談</td><td>「コードの意味を尋ねる」「/explain」</td></tr><tr><td>Copilot Edits（編集モード）</td><td>指定した複数ファイルへの一括変更</td><td>「変更対象を自分で指定して複数ファイルを編集」</td></tr><tr><td>エージェントモード</td><td>目的だけ伝えて計画〜実装〜検証を任せる</td><td>「テストが通るまで自律的に反復」</td></tr></tbody></table></div><h3 id="s-9">1.3 GitHub Copilot のコマンドライン（2系統）</h3><p>試験の「Use GitHub Copilot CLI」は、<strong>現行の単体 CLI（<code>copilot</code>）</strong> と、廃止済みの GitHub CLI 拡張 <strong>「GitHub Copilot in the CLI」</strong>（<code>gh copilot suggest</code> / <code>explain</code>）が混在して問われやすい領域です。問題文に出てくるコマンドを先に見て、どちらの系統かを確定してから答えます。</p><figure><svg class="fig" viewBox="0 0 800 368" role="img" aria-label="旧拡張と現行 CLI の比較、および suggest の確認フロー" xmlns="http://www.w3.org/2000/svg" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans CJK JP','Noto Sans JP','Yu Gothic',Meiryo,sans-serif"><defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs><text x="400" y="24" font-size="16" font-weight="bold" fill="#1f2937" text-anchor="middle">コマンドラインは 2 系統（試験では問題文のコマンドで切り分ける）</text><rect x="16" y="40" width="368" height="118" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/><text x="200" y="64" font-size="15" font-weight="bold" fill="#c2410c" text-anchor="middle">GitHub Copilot in the CLI</text><text x="200" y="86" font-size="13" font-weight="normal" fill="#9a3412" text-anchor="middle">GitHub CLI 拡張（単体バイナリではない）</text><text x="200" y="108" font-size="13" font-weight="bold" fill="#9a3412" text-anchor="middle">gh copilot suggest / explain</text><text x="200" y="130" font-size="13" font-weight="normal" fill="#9a3412" text-anchor="middle">コマンドの提案と解説が中心</text><text x="200" y="148" font-size="12" font-weight="normal" fill="#7c2d12" text-anchor="middle">2025-10-25 廃止（試験では今も出題され得る）</text><rect x="416" y="40" width="368" height="118" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><text x="600" y="64" font-size="15" font-weight="bold" fill="#047857" text-anchor="middle">GitHub Copilot CLI</text><text x="600" y="86" font-size="13" font-weight="normal" fill="#065f46" text-anchor="middle">単体コマンド copilot</text><text x="600" y="108" font-size="13" font-weight="bold" fill="#065f46" text-anchor="middle">対話 / -p / ツール承認 / セッション</text><text x="600" y="130" font-size="13" font-weight="normal" fill="#065f46" text-anchor="middle">ファイル編集・コマンド実行まで行うエージェント</text><text x="600" y="148" font-size="12" font-weight="normal" fill="#064e3b" text-anchor="middle">現行（拡張の後継）</text><text x="400" y="186" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">旧拡張 suggest の流れ（既定では即実行しない）</text><rect x="16" y="200" width="172" height="58" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="102.0" y="224" font-size="13" font-weight="bold" fill="#2563eb" text-anchor="middle">① 自然言語</text><text x="102.0" y="244" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">やりたいことを伝える</text><line x1="188" y1="229.0" x2="206" y2="229.0" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah4)"/><rect x="206" y="200" width="172" height="58" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/><text x="292.0" y="224" font-size="13" font-weight="bold" fill="#7c3aed" text-anchor="middle">② ターゲット</text><text x="292.0" y="244" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">shell / git / gh</text><line x1="378" y1="229.0" x2="396" y2="229.0" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah4)"/><rect x="396" y="200" width="172" height="58" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/><text x="482.0" y="224" font-size="13" font-weight="bold" fill="#d97706" text-anchor="middle">③ 提案を表示</text><text x="482.0" y="244" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">確認してから次へ</text><line x1="568" y1="229.0" x2="586" y2="229.0" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah4)"/><rect x="586" y="200" width="172" height="58" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><text x="672.0" y="224" font-size="13" font-weight="bold" fill="#059669" text-anchor="middle">④ 対話メニュー</text><text x="672.0" y="244" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">Copy / Explain 等</text><text x="400" y="280" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">提案後のメニュー（公式の表示名）</text><rect x="19.0" y="292" width="122" height="40" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="80.0" y="308" font-size="10" font-weight="bold" fill="#334155" text-anchor="middle">Copy command</text><text x="80.0" y="322" font-size="10" font-weight="normal" fill="#334155" text-anchor="middle">to clipboard</text><rect x="147.0" y="292" width="122" height="40" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="208.0" y="317" font-size="10" font-weight="bold" fill="#334155" text-anchor="middle">Explain command</text><rect x="275.0" y="292" width="122" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="336.0" y="317" font-size="10" font-weight="bold" fill="#334155" text-anchor="middle">Execute command</text><rect x="403.0" y="292" width="122" height="40" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="464.0" y="317" font-size="10" font-weight="bold" fill="#334155" text-anchor="middle">Revise command</text><rect x="531.0" y="292" width="122" height="40" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="592.0" y="317" font-size="10" font-weight="bold" fill="#334155" text-anchor="middle">Rate response</text><rect x="659.0" y="292" width="122" height="40" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="720.0" y="317" font-size="10" font-weight="bold" fill="#334155" text-anchor="middle">Exit</text><text x="400" y="350" font-size="12" font-weight="normal" fill="#64748b" text-anchor="middle">Execute は公式エイリアス ghcs 経由。実行前に確認が入る（config で既定を変更可）</text></svg></figure><p class="figcap">図解の要点: 左が試験でも問われやすい旧拡張、右が現行のエージェント型 CLI。旧拡張の <code>suggest</code> は自然言語 → ターゲット選択 → 提案表示 → メニューの順で進み、<strong>既定ではコマンドを即実行しません</strong>。</p><div class="tbl"><table><thead><tr><th>系統</th><th>公式名称</th><th>実体</th><th>主な用途</th><th>状態</th></tr></thead><tbody><tr><td>旧</td><td>GitHub Copilot in the CLI</td><td>GitHub CLI の拡張 <code>github/gh-copilot</code>（<strong>単体バイナリではない</strong>）</td><td>自然言語からのコマンド提案（<code>suggest</code>）と既存コマンドの解説（<code>explain</code>）</td><td><strong>2025-10-25 に廃止</strong>。ただし試験ではこの系統の操作が今も問われ得る</td></tr><tr><td>新</td><td>GitHub Copilot CLI</td><td>単体コマンド <code>copilot</code>（npm / WinGet / Homebrew 等）</td><td>ターミナル上のエージェント。ファイル編集・コマンド実行・Issue / PR まで依頼できる</td><td>現行。拡張の後継</td></tr></tbody></table></div><p>最近の GitHub CLI では、<code>gh copilot</code> が <strong>新 CLI のランチャー</strong> になることがあります（例: <code>gh copilot -p &quot;...&quot;</code>）。試験で <code>suggest</code> / <code>explain</code> / <code>--target</code> / <code>ghcs</code> が出たら、旧拡張の話として読みます。</p><h4 id="s-10">試験でよく問われる：GitHub Copilot in the CLI（GitHub CLI 拡張）</h4><p>頻出ポイント:</p><ul><li><strong>定義</strong>: ターミナルでコマンドについて質問できる、GitHub CLI の拡張。チャットに近い対話で、シェル / Git / GitHub CLI のコマンドを提案・解説する</li><li><strong>前提</strong>:<ul><li>有効な Copilot サブスクリプション</li><li>GitHub CLI（<code>gh</code>）がインストールされている</li><li><code>gh auth login</code>（必要なら <code>gh auth login --web</code>）で <strong>GitHub CLI OAuth アプリ</strong> として認証する。公式 README では <strong>Classic / fine-grained PAT は非対応</strong>。環境変数 <code>GITHUB_TOKEN</code> や <code>GH_TOKEN</code> が残っていると失敗することがあり、その場合は変数のクリアが必要</li><li>Business / Enterprise では、組織または Enterprise の <strong>「Copilot in the CLI」ポリシー</strong> が有効であること。無効だと使えない</li></ul></li><li><strong>インストールと更新</strong>:</li></ul><pre class="code" data-lang="bash"><code>gh auth login
@@ -216,5 +215,7 @@ const KEY='gh300-guide-checks-v1';
 const boxes=[...document.querySelectorAll('li.cb input')];
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');boxes.forEach((b,i)=>{b.checked=!!saved[i];});}catch(e){}
 boxes.forEach(b=>b.addEventListener('change',()=>{try{localStorage.setItem(KEY,JSON.stringify(boxes.map(x=>x.checked)));}catch(e){}}));
-document.querySelectorAll('.tbl table').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);if(h.length<3)return;t.classList.add('stack');t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.th=h[i]));});
+
+/* Template A 追加 JS: デスクトップではサイドバーの節一覧を最初から展開する（モバイルのドロワーは折りたたみのまま） */
+if (window.matchMedia('(min-width:901px)').matches) document.querySelectorAll('nav.toc details').forEach(d => d.open = true);
 </script></body></html>

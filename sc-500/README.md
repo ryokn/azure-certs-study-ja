@@ -20,7 +20,7 @@ Microsoft Certified: Cloud and AI Security Engineer Associate（試験 SC-500: I
 | `scripts/mock_exam_data.json` | 練習問題（全50問）の構造化データ。**全選択肢に解説つき** |
 | `scripts/build_mock_exam.py` | 練習問題 HTML の生成と自動品質検証（`python3 sc-500/scripts/build_mock_exam.py`、node が必要） |
 
-学習ガイド HTML の検証は、リポジトリ直下で `python3 gh-300/scripts/validate_html.py sc-500/sc-500-study-guide.html` を実行します。ビルドスクリプトは `gh-300/scripts/` の変換処理と画面を再利用しています。練習問題は HTML と JSON にのみ収録し、Markdown のノートには載せていません。
+学習ガイド HTML の検証は、リポジトリ直下で `python3 tools/validate_html.py sc-500/sc-500-study-guide.html` を実行します。ビルドスクリプトは、リポジトリ直下の [`tools/`](../tools/) にある共通の変換処理と画面を使います（他の試験のディレクトリには依存しません）。練習問題は HTML と JSON にのみ収録し、Markdown のノートには載せていません。
 
 ## 出題範囲との照合
 

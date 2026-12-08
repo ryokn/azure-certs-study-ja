@@ -18,7 +18,7 @@ Microsoft Certified: Azure Databricks Data Engineer Associate（試験 DP-750）
 | `scripts/mock_exam_data.json` | 練習問題（全50問）の構造化データ |
 | `scripts/build_mock_exam.py` | 練習問題 HTML の生成と自動品質検証（`python3 scripts/build_mock_exam.py`、node が必要） |
 
-学習ガイド HTML の検証は、リポジトリ直下で `python3 gh-300/scripts/validate_html.py dp-750/dp-750-study-guide.html` を実行します。ビルドスクリプトは `gh-300/scripts/` の変換処理と画面を再利用しています。
+学習ガイド HTML の検証は、リポジトリ直下で `python3 tools/validate_html.py dp-750/dp-750-study-guide.html` を実行します。ビルドスクリプトは、リポジトリ直下の [`tools/`](../tools/) にある共通の変換処理と画面を使います（他の試験のディレクトリには依存しません）。
 
 ## 出題範囲との照合
 
