@@ -51,7 +51,7 @@ label.tg input{accent-color:var(--acc)}
 .score .big{font-size:28px;font-weight:700}
 .verdict{font-weight:600;border-radius:4px;padding:1px 10px;font-size:13.5px}
 .verdict.pass{background:var(--ok-bg);color:var(--ok)}.verdict.fail{background:var(--ng-bg);color:var(--ng)}.verdict.na{background:var(--subtle);color:var(--ink-2)}
-.dbar{display:grid;grid-template-columns:minmax(120px,210px) 1fr 86px;gap:8px;align-items:center;font-size:13.5px;margin:6px 0}
+.dbar{display:grid;grid-template-columns:minmax(150px,290px) 1fr 70px;gap:8px;align-items:center;font-size:13.5px;margin:6px 0}
 .dbar .track{height:10px;background:var(--line-2);border-radius:2px;overflow:hidden;position:relative}
 .dbar .fill{height:100%;background:var(--acc);border-radius:2px}
 .dbar .fill.low{background:var(--ng)}.dbar .fill.mid{background:#c9a200}.dbar .fill.hi{background:var(--ok)}

@@ -65,10 +65,10 @@ nav.toc ol ol a:hover{color:var(--ink)}
 
 /* ---------- 章の一覧（目次リスト風） ---------- */
 .overview{display:grid;grid-template-columns:1fr;gap:0;margin:0 0 48px}
-.overview a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;
+.overview a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:8px;
   padding:12px 8px;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);text-decoration:none}
 .overview a:hover{background:var(--subtle);text-decoration:none}
-.overview .on{font-size:18px;font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums;text-align:center}
+.overview .on{font-size:17px;font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
 .overview .ot{font-weight:600;font-size:15.5px;line-height:1.5}
 .overview .tb{display:flex;gap:10px;align-items:center}
 
@@ -152,7 +152,7 @@ footer{color:var(--mute);font-size:12.5px;margin-top:40px;padding-top:20px;borde
   main{padding:24px 18px 80px}
   .hero{padding-bottom:20px;margin-bottom:20px}
   .hero .sub{font-size:15.5px}
-  .overview a{grid-template-columns:36px minmax(0,1fr);row-gap:4px}
+  .overview a{grid-template-columns:56px minmax(0,1fr);row-gap:4px}
   .overview .tb{grid-column:2}
   table{font-size:13.5px}
   th,td{padding:8px 10px}
