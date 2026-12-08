@@ -67,3 +67,4 @@ DP-750 は 2 系統あり、本文の重複はほとんどないため両方残�
 動画（MP4 など）は、どの試験でもリポジトリの Git ツリーに入れず、GitHub Releases の添付ファイルとして管理します（ルートの `.gitignore` で `*.mp4` / `*.mov` / `*.webm` を除外）。リポジトリに置くのは台本・レンダリング用スクリプト・視聴ページだけで、視聴ページは Releases の download URL を参照します。
 
 - GH-300 の対話解説ビデオ（全9回）: [Releases gh-300-videos-v1](https://github.com/ryokn/azure-certs-study-ja/releases/tag/gh-300-videos-v1) ／ 再生ページ https://ryokn.github.io/azure-certs-study-ja/gh-300/videos/
+- ルール: [`docs/skills/video-asset-management.md`](docs/skills/video-asset-management.md)
