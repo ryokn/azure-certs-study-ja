@@ -1,0 +1,9 @@
+# 動画ファイルは Git ツリーに入れず、GitHub Releases の添付ファイルとして管理する
+# （docs/skills/video-asset-management.md を参照）
+*.mp4
+*.mov
+*.webm
+
+# Python キャッシュ
+__pycache__/
+*.pyc
