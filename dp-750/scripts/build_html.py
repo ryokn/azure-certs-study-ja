@@ -3,15 +3,14 @@
 
 使い方:
     python3 dp-750/scripts/build_html.py
-    python3 gh-300/scripts/validate_html.py dp-750/dp-750-study-guide.html   # 生成物の検証
+    python3 tools/validate_html.py dp-750/dp-750-study-guide.html   # 生成物の検証
 
-Markdown 変換と CSS / JS は gh-300/scripts/build_html.py を再利用する（標準ライブラリのみ）。
+Markdown 変換と CSS / JS は共通ツール tools/（guide.py, guide.css, guide.js）を使う（標準ライブラリのみ）。
 ここで持つのは、4 本のノートの結合、Markdown リンクの変換、DP-750 用の図だけ。
 """
 from __future__ import annotations
 
 import html
-import importlib.util
 import re
 import sys
 from pathlib import Path
@@ -21,10 +20,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dp-750-study-guide.html"
 REPO_BLOB = "https://github.com/ryokn/azure-certs-study-ja/blob/main/dp-750/"
 
-_spec = importlib.util.spec_from_file_location("gh300_build_html", ROOT.parent / "gh-300" / "scripts" / "build_html.py")
-base = importlib.util.module_from_spec(_spec)
 sys.dont_write_bytecode = True
-_spec.loader.exec_module(base)
+sys.path.insert(0, str(ROOT.parent / "tools"))
+import guide as base  # noqa: E402
 
 # (ファイル名の番号, 章タイトル, 配点, ラベル)
 CHAPTERS = [
