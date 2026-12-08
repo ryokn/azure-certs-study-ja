@@ -12,6 +12,7 @@
 |------|------|------------|
 | GH-300（GitHub Copilot） | 学習ガイド | https://ryokn.github.io/azure-certs-study-ja/gh-300/gh-300-study-guide.html |
 | GH-300（GitHub Copilot） | 共有用練習問題（10問×5セット、全50問） | https://ryokn.github.io/azure-certs-study-ja/gh-300/gh-300-mock-exam.html |
+| GH-300（GitHub Copilot） | 対話解説ビデオ（全9回） | https://ryokn.github.io/azure-certs-study-ja/gh-300/videos/ |
 | DP-750（Azure Databricks Data Engineer Associate） | 学習ガイド | https://ryokn.github.io/azure-certs-study-ja/dp-750/dp-750-study-guide.html |
 | DP-750（Azure Databricks Data Engineer Associate） | 共有用練習問題（10問×5セット、全50問） | https://ryokn.github.io/azure-certs-study-ja/dp-750/dp-750-mock-exam.html |
 
@@ -21,7 +22,7 @@ AI-103、SC-100、GH-600 は Markdown の学習ノートのみで、対応する
 
 | 試験 | ディレクトリ | GitHub Pages | 元リポジトリ | 元の公開範囲 |
 |------|--------------|--------------|--------------|--------------|
-| GitHub Copilot（GH-300） | [`gh-300/`](gh-300/) | [学習ガイド](https://ryokn.github.io/azure-certs-study-ja/gh-300/gh-300-study-guide.html) / [練習問題](https://ryokn.github.io/azure-certs-study-ja/gh-300/gh-300-mock-exam.html) | このリポジトリで作成 | — |
+| GitHub Copilot（GH-300） | [`gh-300/`](gh-300/) | [学習ガイド](https://ryokn.github.io/azure-certs-study-ja/gh-300/gh-300-study-guide.html) / [練習問題](https://ryokn.github.io/azure-certs-study-ja/gh-300/gh-300-mock-exam.html) / [対話解説ビデオ](https://ryokn.github.io/azure-certs-study-ja/gh-300/videos/) | このリポジトリで作成 | — |
 | Azure Databricks Data Engineer Associate（DP-750） | [`dp-750/`](dp-750/) | [学習ガイド](https://ryokn.github.io/azure-certs-study-ja/dp-750/dp-750-study-guide.html) / [練習問題](https://ryokn.github.io/azure-certs-study-ja/dp-750/dp-750-mock-exam.html) | [dp-750-study-notes](https://github.com/ryokn/dp-750-study-notes) | 公開 |
 | DP-750（2026年4月版の別系統） | [`dp-750/from-dp-750/`](dp-750/from-dp-750/) | HTML なし | [dp-750](https://github.com/ryokn/dp-750) | 公開 |
 | Azure AI Apps and Agents Developer Associate（AI-103） | [`ai-103/`](ai-103/) | HTML なし | [ai-103-study-notes](https://github.com/ryokn/ai-103-study-notes) | 公開 |
